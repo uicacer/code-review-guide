@@ -38,6 +38,16 @@ make a branch → commit your work → push → open a Pull Request →
 ```
 That loop is the backbone of everything else.
 
+### The three ways to merge (the dropdown on the green button)
+
+When a PR is approved, GitHub's **Merge** button has a dropdown with three options. They all end with your code in `main` — they differ in *how the history is written*:
+
+- **Create a merge commit**: keeps every commit from your branch, plus an extra "merge commit". Full detail, but `main`'s history gets cluttered with work-in-progress commits.
+- **Squash and merge**: collapses all your branch's commits into **one clean commit** on `main`. One PR = one logical change = one history entry.
+- **Rebase and merge**: replays your commits onto `main` one by one with no merge commit — a flat, linear history that keeps each commit separate.
+
+**Our protocol uses [squash merge](../GLOSSARY.md#the-basics-git-branches-and-pull-requests).** It keeps `main`'s history clean and makes undoing a change a single-commit [revert](../GLOSSARY.md#review-culture--process-terms). When in doubt, squash.
+
 ---
 
 ## 3. What a reviewer actually sees
@@ -80,6 +90,12 @@ On a throwaway or practice repo:
 - [ ] On a peer's PR (or the course's sample PR), leave one comment and submit a review.
 
 If you did those three things, you have used every core mechanic. 🎉
+
+---
+
+## 5. Where to put the code in the first place
+
+The mechanics above assume a repo already exists and has a sensible shape. If you are starting a project from scratch — or inherited a folder of loose scripts — read the companion guide: **[Where your code lives, and how it's organized](../docs/06-hosting-and-structure.md)**. It covers hosting a repo on GitHub (local → remote, public vs. private), the three files every repo needs (`README`, `LICENSE`, [`.gitignore`](../GLOSSARY.md#the-basics-git-branches-and-pull-requests)), turning on [branch protection](../GLOSSARY.md#review-culture--process-terms) so changes *must* go through review, and a predictable [project layout](../GLOSSARY.md#project-setup--structure) that makes diffs easy to review.
 
 ---
 

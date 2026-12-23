@@ -24,15 +24,48 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Clone**: Make a local copy of a repository from GitHub onto your computer.
 
+**Remote**: A copy of your repository hosted on a server (e.g., GitHub) rather than on your laptop. It is the shared copy everyone pushes to and reviews. *Without a remote there is no shared place to open pull requests, so no review.*
+
+**origin**: The conventional name for your main remote (the GitHub copy of your repo). `git push origin main` means "send my `main` commits to GitHub."
+
+**`gh` (GitHub CLI)**: GitHub's official command-line tool. Lets you create repos, open PRs, and manage reviews from the terminal (e.g., `gh repo create`, `gh pr create`). *A faster alternative to clicking around the website.*
+
+**README (`README.md`)**: The front-page document of a repo: what the project is, how to install and run it, and how to run its tests. GitHub displays it automatically on the repo's home page. *The first thing a reviewer or newcomer reads.*
+
+**LICENSE**: A file stating the legal terms under which others may use the code. *Without one, reuse is legally murky — often even within your own institution.*
+
+**`.gitignore`**: A file listing paths Git should never track (e.g., `__pycache__/`, `.venv/`, `.env`, large data files). *Your first line of defense against committing secrets, data, or junk into history.*
+
 **Diff**: The list of exact lines that changed: additions (usually green, with `+`) and deletions (usually red, with `-`). When you review code, you are mostly reading a diff. *This is the core thing a reviewer looks at.*
 
 **Pull Request ("PR") / Merge Request**: A formal request to merge your branch's changes into `main`. It shows the diff and gives people a place to review and comment *before* the code is accepted. **This is where code review happens.**
 
-**Merge**: Accepting a PR's changes into the `main` branch. **Squash merge** = combine all the PR's commits into one tidy commit when merging.
+**Merge**: Accepting a PR's changes into the `main` branch. GitHub's green merge button offers three strategies for *how* the branch's commits are written into `main`:
+- **Create a merge commit**: keeps every commit from the branch and adds one extra "merge commit" tying it back into `main`. Full detail, but a noisy history.
+- **Squash merge** (our default): combines all the PR's commits into **one tidy commit** on `main` — one logical change, one history entry, trivial to revert.
+- **Rebase and merge**: replays the branch's commits onto `main` one by one with no merge commit — a flat, linear history that keeps each commit separate.
+
+*The protocol prescribes squash merge: it keeps history readable and makes [rollback](#review-culture--process-terms) a single-commit revert.*
 
 **Review actions on a PR**: *Comment* (leave notes, no decision), *Approve* (looks good, can merge), *Request changes* (must fix before merging).
 
 **Draft PR**: A pull request marked "work in progress" so reviewers know it is not ready yet.
+
+---
+
+## Project setup & structure
+
+**Project layout**: The agreed arrangement of files and folders in a repo — typically separating source code, tests, docs, and config into predictable places. *Predictable layout lets a reviewer guess where things live and spot what is missing (e.g., new code with no new test).*
+
+**`src` layout**: A common project layout (recommended by the Python Packaging Authority) where the importable code lives under a `src/` directory. *It stops tests from accidentally importing the local copy instead of the installed package, so you test what you actually ship.*
+
+**Dependency manifest**: The file that lists the outside libraries a project needs, so anyone can install the same set. Python: `pyproject.toml` (or older `requirements.txt`); JavaScript: `package.json`; R: `DESCRIPTION`. *Also where tool config (linter, formatter, test runner) usually lives, so laptop and CI behave identically.*
+
+**Lockfile**: A machine-generated file that pins the *exact* versions of every dependency (e.g., `poetry.lock`, `package-lock.json`). *Guarantees everyone — and CI — installs byte-for-byte the same libraries, a key part of [reproducibility](#machine-learning--reproducibility-terms).*
+
+**Virtual environment**: An isolated, per-project folder of installed dependencies (e.g., Python's `.venv/`) so projects do not interfere with each other. *Always `.gitignore` it — it is rebuilt from the manifest, never committed.*
+
+**Monorepo**: A single repository that holds several related projects or packages together, with shared tooling. *A deliberate, advanced choice with its own tooling — not a default. The usual starting point is one repo per logical project.*
 
 ---
 
