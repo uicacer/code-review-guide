@@ -38,6 +38,16 @@ make a branch → commit your work → push → open a Pull Request →
 ```
 That loop is the backbone of everything else.
 
+### The three ways to merge (the dropdown on the green button)
+
+When a PR is approved, GitHub's **Merge** button has a dropdown with three options. They all end with your code in `main` — they differ in *how the history is written*:
+
+- **Create a merge commit**: keeps every commit from your branch, plus an extra "merge commit". Full detail, but `main`'s history gets cluttered with work-in-progress commits.
+- **Squash and merge**: collapses all your branch's commits into **one clean commit** on `main`. One PR = one logical change = one history entry.
+- **Rebase and merge**: replays your commits onto `main` one by one with no merge commit — a flat, linear history that keeps each commit separate.
+
+**Our protocol uses [squash merge](../GLOSSARY.md#the-basics-git-branches-and-pull-requests).** It keeps `main`'s history clean and makes undoing a change a single-commit [revert](../GLOSSARY.md#review-culture--process-terms). When in doubt, squash.
+
 ---
 
 ## 3. What a reviewer actually sees

@@ -40,7 +40,12 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Pull Request ("PR") / Merge Request**: A formal request to merge your branch's changes into `main`. It shows the diff and gives people a place to review and comment *before* the code is accepted. **This is where code review happens.**
 
-**Merge**: Accepting a PR's changes into the `main` branch. **Squash merge** = combine all the PR's commits into one tidy commit when merging.
+**Merge**: Accepting a PR's changes into the `main` branch. GitHub's green merge button offers three strategies for *how* the branch's commits are written into `main`:
+- **Create a merge commit**: keeps every commit from the branch and adds one extra "merge commit" tying it back into `main`. Full detail, but a noisy history.
+- **Squash merge** (our default): combines all the PR's commits into **one tidy commit** on `main` — one logical change, one history entry, trivial to revert.
+- **Rebase and merge**: replays the branch's commits onto `main` one by one with no merge commit — a flat, linear history that keeps each commit separate.
+
+*The protocol prescribes squash merge: it keeps history readable and makes [rollback](#review-culture--process-terms) a single-commit revert.*
 
 **Review actions on a PR**: *Comment* (leave notes, no decision), *Approve* (looks good, can merge), *Request changes* (must fix before merging).
 
