@@ -8,10 +8,21 @@ Primarily a documentation and templates repository. All content is Markdown exce
 
 - **[PROTOCOL.md](PROTOCOL.md)**: the canonical 6-layer code review workflow (the "standard")
 - **[tutorial/](tutorial/)**: 4-level hands-on tutorial (Level 0 mechanics → Level 3 expert/AI)
-- **[docs/](docs/)**: deep-dives: solo review, reviewing AI code, adversarial review, measuring review health, references
+- **[docs/](docs/)**: deep-dives: solo review, reviewing AI code, adversarial review, measuring review health, references, hosting & project structure
 - **[templates/](templates/)**: reusable artifacts: PR template, review checklist, `.pre-commit-config.yaml`, CODEOWNERS example, GitHub Actions CI workflow
 - **[exercises/](exercises/)**: hands-on exercises with answer keys for tutorial Levels 1 to 3 (Level 0 uses GitHub Skills)
 - **[GLOSSARY.md](GLOSSARY.md)**: plain-language definitions for every term used in the docs
+- **[slides/](slides/)**: the talk version of the protocol — `Code_Review_Guide.pptx` (the deck shared as Google Slides, linked from README.md) and `code-review-protocol.md` (its Markdown source)
+
+## Running the sample project
+
+The only executable code is the Level 2 review exercise. Its tests are plain `pytest` with no dependencies:
+
+```bash
+cd exercises/level-2-review/sample-project && python -m pytest
+```
+
+The tests pass on purpose — they only cover the happy path. That green-but-incomplete state *is* the lesson, so do not add tests or fix the code without also updating `exercises/level-2-review/answer-key.md`.
 
 ## Conventions
 
@@ -42,3 +53,4 @@ When adding or revising content, maintain these invariants:
 - Any new layer-5 requirement must also appear in `templates/review-checklist.md`.
 - Tutorial levels must stay sequential; each level references the previous and next.
 - The protocol summary table in README.md must stay in sync with PROTOCOL.md.
+- `slides/code-review-protocol.md` and `slides/Code_Review_Guide.pptx` are two renderings of the same talk; keep them in sync when either changes.

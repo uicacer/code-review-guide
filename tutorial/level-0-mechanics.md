@@ -83,6 +83,12 @@ If you did those three things, you have used every core mechanic. 🎉
 
 ---
 
+## 5. Where to put the code in the first place
+
+The mechanics above assume a repo already exists and has a sensible shape. If you are starting a project from scratch — or inherited a folder of loose scripts — read the companion guide: **[Where your code lives, and how it's organized](../docs/06-hosting-and-structure.md)**. It covers hosting a repo on GitHub (local → remote, public vs. private), the three files every repo needs (`README`, `LICENSE`, [`.gitignore`](../GLOSSARY.md#the-basics-git-branches-and-pull-requests)), turning on [branch protection](../GLOSSARY.md#review-culture--process-terms) so changes *must* go through review, and a predictable [project layout](../GLOSSARY.md#project-setup--structure) that makes diffs easy to review.
+
+---
+
 ## Solo note
 Even alone, **use branches and PRs on yourself.** Opening a PR - even one only you will read - gives you a clean place to see your own diff and review it before merging. Think of the PR description as "a message to your future self."
 
