@@ -87,6 +87,12 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **TDD (Test-Driven Development)**: Writing the test *first*, then the code to make it pass.
 
+**Test oracle**: The independent source of truth that tells you whether output is *correct* (not merely that the code ran) — a hand-computed example, a reference implementation, or a known invariant. *With AI code the danger is letting the AI both write the code and define "correct"; an independent oracle breaks that circle.*
+
+**Property-based testing**: Instead of checking fixed examples, you assert a *property* that must always hold (e.g., "the output is always sorted", "no patient ID ever appears in a log") and a tool generates many random inputs to try to break it. *Catches edge cases humans forget to write.*
+
+**Differential testing**: Running two independent implementations of the same thing on the same inputs and comparing — if they disagree, at least one is wrong. *A cheap oracle when you have a trusted reference.*
+
 **Git hook**: A script that Git runs automatically at a certain moment - for example, right before you commit. *It lets you block a commit that fails checks.*
 
 **pre-commit hook**: A hook that runs *before* a commit is saved. We use it to run the linter, formatter, and secret scanner on every commit automatically. If something fails, the commit is stopped until you fix it.
@@ -225,6 +231,8 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Technical debt**: Shortcuts in code that save time now but cost more later. Review helps keep it in check.
 
+**Comprehension debt**: The gap between what a system *does* and what any human actually *understands* about it. *AI-generated code accrues it fast and silently — each piece looks clean — and unpaid it destroys the bus factor, makes review theatre, and turns a latent bug into one nobody can foresee. Comprehension is treated as a safety property, not a nicety.*
+
 **Blast radius**: how much could break if a change is wrong. Used to decide how deep a review must be: a small blast radius allows a lighter review, a large one requires a full line-by-line review.
 
 **Rubber-stamping**: Approving a pull request without actually reviewing it — clicking approve to clear the queue rather than to signal genuine confidence in the change. *A key review health anti-pattern; a high share of approvals within one hour of opening is its timing signature.*
@@ -274,3 +282,15 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 **Context rot**: the gradual drop in an AI model's output quality as its context window fills up. A practical rule is to keep a task to about 40% of the window.
 
 **Coherence problem**: AI-generated code that is correct locally but does not fit together globally: overlapping solutions, abstractions that do not compose, and drifting names. Because each piece looks clean, the drift is easy to miss.
+
+**Context engineering**: Deliberately curating what goes into an AI's context window — the relevant files, examples, and constraints — treating it as a finite "attention budget" rather than stuffing in everything. *More context is not better; the smallest set of high-signal information gives the best output.*
+
+**Teach-back**: Asking the AI to explain its plan (or existing code) in plain terms, and then restating it yourself, as a check on real understanding *before* trusting or writing code. *Borrowed from patient education; the act of restating in your own words is the test of comprehension.* Related: [rubber-duck debugging](#ai-coding-terms).
+
+**Rubber-duck debugging**: Explaining your code or problem line by line to an inanimate object (classically, a rubber duck) to surface your own misunderstanding. *An AI is a duck that talks back — use it to build understanding, not bypass it.*
+
+**Spec-driven development (SDD)**: An AI-coding workflow where you first write a specification (what to build and why), turn it into a plan and tasks, and only then generate code — reviewing the spec and plan as first-class artifacts. Tooling: GitHub's spec-kit, AWS Kiro.
+
+**Excessive agency**: Giving an AI agent more capability, autonomy, or permission than the task needs (e.g., write access when read-only would do), so a mistake or manipulation can do more damage. *A named risk in the [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/); counter it with progressive, gated autonomy.*
+
+**Improper output handling**: Trusting an AI model's output (including generated code) as safe instead of validating it before it reaches a shell, interpreter, database, or user. *OWASP LLM05 — treat model output as untrusted input, exactly like a user's.*

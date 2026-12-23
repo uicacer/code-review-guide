@@ -8,7 +8,7 @@ Primarily a documentation and templates repository. All content is Markdown exce
 
 - **[PROTOCOL.md](PROTOCOL.md)**: the canonical 6-layer code review workflow (the "standard")
 - **[tutorial/](tutorial/)**: 4-level hands-on tutorial (Level 0 mechanics → Level 3 expert/AI)
-- **[docs/](docs/)**: deep-dives: solo review, reviewing AI code, adversarial review, measuring review health, references, hosting & project structure
+- **[docs/](docs/)**: deep-dives: solo review, reviewing AI code, adversarial review, measuring review health, references, hosting & project structure, developing with AI
 - **[templates/](templates/)**: reusable artifacts: PR template, review checklist, `.pre-commit-config.yaml`, CODEOWNERS example, GitHub Actions CI workflow
 - **[exercises/](exercises/)**: hands-on exercises with answer keys for tutorial Levels 1 to 3 (Level 0 uses GitHub Skills)
 - **[GLOSSARY.md](GLOSSARY.md)**: plain-language definitions for every term used in the docs

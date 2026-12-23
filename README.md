@@ -20,6 +20,7 @@ It is written to be shared freely, as an answer to the question *"what does a go
 | Learn code review from scratch | **[tutorial/](tutorial/)**: Levels 0 → 3 |
 | Set up a repo & organize a project | [docs/06-hosting-and-structure.md](docs/06-hosting-and-structure.md) |
 | Look up a term you do not know | **[GLOSSARY.md](GLOSSARY.md)**: plain-language definitions |
+| Build with AI (and still understand it) | [docs/07-developing-with-ai.md](docs/07-developing-with-ai.md) |
 | Review AI-generated code | [docs/02-reviewing-ai-code.md](docs/02-reviewing-ai-code.md) |
 | Review solo (no second person) | [docs/01-solo-vs-team.md](docs/01-solo-vs-team.md) |
 | Review security / PHI code | [docs/03-adversarial-review.md](docs/03-adversarial-review.md) + [checklist](templates/review-checklist.md) |
