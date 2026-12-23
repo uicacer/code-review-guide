@@ -1,6 +1,6 @@
 # Study Guide — How to Learn This Whole Guide
 
-A suggested path through everything in this repository, in order, for someone starting from zero. Follow it to **learn code review yourself**, to **prepare for interviews**, or to **prepare to teach it** (e.g., the [ACER slide deck](slides/code-review-protocol.md)) — teaching it back is the strongest way to lock it in.
+A suggested path through everything in this repository, in order, for someone starting from zero. Follow it to **learn code review yourself**, or to **prepare to teach it** (e.g., the [ACER slide deck](slides/code-review-protocol.md)) — teaching it back is the strongest way to lock it in.
 
 > Total time if you do every exercise: roughly **12–15 hours**, comfortably spread over two weeks. You can go faster by skimming parts you already know.
 
@@ -12,7 +12,7 @@ A suggested path through everything in this repository, in order, for someone st
 Read [README.md](README.md), then just the **"layers at a glance"** diagram and the **golden rule** in [PROTOCOL.md](PROTOCOL.md).
 - **Goal:** say the six layers from memory, and explain *why* cheap/automatic checks come before scarce/human judgement.
 
-### Phase 1 — The standard *(2–3 hrs) · your interview backbone*
+### Phase 1 — The standard *(2–3 hrs) · the core of the whole guide*
 Read [PROTOCOL.md](PROTOCOL.md) slowly, layer by layer, with [GLOSSARY.md](GLOSSARY.md) open beside it. After each layer, write your own one-sentence summary in your notes.
 - **Goal:** explain every layer, the solo-mode variant of each, and the adoption ladder, in your own words.
 
@@ -40,9 +40,9 @@ Rehearse the [slide deck](slides/code-review-protocol.md). If you can present it
 
 ---
 
-## If you are preparing for interviews
+## The key points to master
 
-Be able to recite these cold:
+Whatever your goal, be able to explain these cold:
 - **The six layers**, and *why* they are ordered cheap/automatic → scarce/human ([defense in depth](GLOSSARY.md#security-terms)).
 - **Review priority order:** correctness & design → tests → readability → style *last* (and style is automated, so you shouldn't be commenting on it at all).
 - **The golden rule:** approve once the change *improves code health* — not once it is perfect.
