@@ -4,7 +4,11 @@
 >
 > New words are in the [Glossary](../GLOSSARY.md).
 
-**The one principle:** *optimise for comprehension, not velocity.* An agent can finish in two hours a project that once took a year - but if nobody understands the result, you have not saved a year; you have borrowed it at interest. The goal of this workflow is to keep a human genuinely understanding the system, even if that makes the build deliberately slower.
+**The one principle:** *optimise for comprehension, not velocity.*
+
+> **The trade this guide asks you to make.** A project that took a year before AI should not now take two hours. It should take about two months. You give up most of the raw speed on purpose, and in return you keep the three things the two-hour version throws away: a human who genuinely understands the system, code that stays maintainable, and security you can actually vouch for. Finishing in two hours *feels* like saving a year, but if nobody understands the result you have not saved that year, you have borrowed it at interest, and the bill comes due at the first bug, breach, or change request. Deliberate-but-understood beats fast-but-unowned.
+
+The goal of this workflow is to keep a human genuinely understanding the system, even when that makes the build slower on purpose.
 
 ---
 
