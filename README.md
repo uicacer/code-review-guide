@@ -2,6 +2,8 @@
 
 **Best practices for building and reviewing software in the age of AI coding agents, whether you work solo or on a team.**
 
+> **The core idea:** when an AI can finish in two hours what used to take a year, finishing it in two months instead, but *understanding* what you built, is the better deal. You keep the comprehension, maintainability, and security that the two-hour path quietly throws away.
+
 This repository is two things:
 1. **Our standard**: the [Code Review Protocol](PROTOCOL.md), a concrete layered workflow any project can adopt.
 2. **A course**: a hands-on [zero-to-expert tutorial](tutorial/) for anyone who has never reviewed code (or never used an AI coding assistant well).
@@ -26,7 +28,6 @@ It is written to be shared freely, as an answer to the question *"what does it l
 | Review security / PHI code | [docs/03-adversarial-review.md](docs/03-adversarial-review.md) + [checklist](templates/review-checklist.md) |
 | Copy our templates | [templates/](templates/) |
 | Practice hands-on | [exercises/](exercises/) |
-| Present this to a team | **Slides:** [Code Review Guide for ACER](https://docs.google.com/presentation/d/18pkLoxSY_aIDlGb1hhlVJXVZc0IdQJY7HnQCByy0vV0/edit?usp=sharing) |
 | Measure if review is working | [docs/05-measuring-review-health.md](docs/05-measuring-review-health.md) |
 | Read the sources | [docs/04-references.md](docs/04-references.md) |
 
