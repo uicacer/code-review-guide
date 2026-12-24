@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-Primarily a documentation and templates repository. All content is Markdown except for a small Python sample project in `exercises/level-2-review/sample-project/` (deliberately imperfect code used as review practice material — do not "fix" it without updating the exercise answer key).
+**Understand First** is primarily a documentation and templates repository on building software with AI coding agents and reviewing it well (solo or on a team), organized around a 6-layer code-review protocol. The GitHub repo is `uicacer/understand-first`. All content is Markdown except for a small Python sample project in `exercises/level-2-review/sample-project/` (deliberately imperfect code used as review practice material - do not "fix" it without updating the exercise answer key).
 
 - **[PROTOCOL.md](PROTOCOL.md)**: the canonical 6-layer code review workflow (the "standard")
 - **[tutorial/](tutorial/)**: 4-level hands-on tutorial (Level 0 mechanics → Level 3 expert/AI)
@@ -12,7 +12,7 @@ Primarily a documentation and templates repository. All content is Markdown exce
 - **[templates/](templates/)**: reusable artifacts: PR template, review checklist, `.pre-commit-config.yaml`, CODEOWNERS example, GitHub Actions CI workflow
 - **[exercises/](exercises/)**: hands-on exercises with answer keys for tutorial Levels 1 to 3 (Level 0 uses GitHub Skills)
 - **[GLOSSARY.md](GLOSSARY.md)**: plain-language definitions for every term used in the docs
-- **[slides/](slides/)**: the talk version of the protocol — `Code_Review_Guide.pptx` (the deck shared as Google Slides, linked from README.md) and `code-review-protocol.md` (its Markdown source)
+- **[slides/](slides/)**: the talk version of the protocol - `Code_Review_Guide.pptx` (the deck shared as Google Slides, linked from README.md) and `code-review-protocol.md` (its Markdown source)
 
 ## Running the sample project
 
@@ -22,7 +22,7 @@ The only executable code is the Level 2 review exercise. Its tests are plain `py
 cd exercises/level-2-review/sample-project && python -m pytest
 ```
 
-The tests pass on purpose — they only cover the happy path. That green-but-incomplete state *is* the lesson, so do not add tests or fix the code without also updating `exercises/level-2-review/answer-key.md`.
+The tests pass on purpose - they only cover the happy path. That green-but-incomplete state *is* the lesson, so do not add tests or fix the code without also updating `exercises/level-2-review/answer-key.md`.
 
 ## Conventions
 
