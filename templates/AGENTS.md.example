@@ -1,0 +1,31 @@
+# Instructions for coding agents
+
+<!--
+Copy to AGENTS.md in your project's top folder (some tools use another name, such as CLAUDE.md).
+Keep it short. Include only what an agent cannot work out by reading the code.
+Delete these comments and every line that does not apply.
+These are requests, not guarantees. Enforce what matters with hooks, permissions, and CI.
+-->
+
+## Commands
+- Install: `pip install -e .`
+- Test: `python -m pytest`
+- One test file: `python -m pytest tests/test_stats.py`
+- Checks: `pre-commit run --all-files`
+
+## How to work here
+- For anything larger than a small fix, propose a plan and wait for approval before you write code.
+- Make one logical change at a time. Do not refactor unrelated code.
+- List every scientific assumption, default value, and constant that you introduce, with its source.
+- When you finish, show the command that you ran and its output, and say where you departed from the plan.
+
+## Never
+- Change, skip, or delete an existing test or expected value to make something pass. Stop and ask.
+- Add a package without asking. Say what it does and link to its official page.
+- Read or write anything in `data/`. The schema is in `docs/data-schema.md`. Use synthetic rows.
+- Put names, identifiers, keys, or file contents in logs or error messages.
+
+## Project facts
+<!-- Decisions and traps that are not visible in the code. For example: -->
+- All concentrations are in micromolar.
+- `src/legacy/` is still used for the 2023 paper. Do not change it.

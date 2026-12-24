@@ -1,6 +1,6 @@
 # Exercise: Rewrite review comments
 
-Practices [Level 1](../../tutorial/level-1-feedback.md). Time: about 20 minutes.
+Practices [Level 1](../../tutorial/level-1-feedback.md). Time: about 10 minutes.
 
 Below are eight real-sounding but poor review comments. Each is vague, blunt, or unclear about whether it blocks the merge. Your job is to rewrite each one as a [Conventional Comment](https://conventionalcomments.org/):
 

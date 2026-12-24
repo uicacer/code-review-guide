@@ -1,63 +1,44 @@
-# Solo vs. Team Code Review
+# Solo and Team Review, and Keeping It Honest
 
-Code review assumes a second person. Many projects have exactly one developer. This doc shows how the [protocol](../PROTOCOL.md) works in both cases - and how a solo developer manufactures the "second pair of eyes."
+The [protocol](../PROTOCOL.md) is the same for one person or ten. What changes is who plays each part. New words are in the [Glossary](../GLOSSARY.md).
 
----
+## Working alone
 
-## The core difference
+Many research projects have one developer. A well-known guide to scientific computing even [leaves formal code review out](https://doi.org/10.1371/journal.pcbi.1005510), because it pays off most when several people write a lot of code together. So do not copy a big team's ceremony. Replace the missing colleague with four cheap substitutes:
 
-| | **Team** | **Solo** |
-|---|---|---|
-| Who reviews? | A peer | You (with distance) + automation + occasional external |
-| Main risk | Bottleneck, bus-factor | No one catches your blind spots |
-| What carries the quality | The reviewer | **Automation + disciplined self-review** |
-| Approval | Peer approves the PR | You approve after a real self-review pass |
+1. **Automation.** [Hooks](../templates/.pre-commit-config.yaml) and [CI](../templates/github-actions-ci.yml) catch style, secrets, and broken tests every time.
+2. **Distance.** Open a pull request to yourself and read it the next morning, out loud, with the [checklist](../templates/review-checklist.md).
+3. **An occasional human.** Thirty minutes a month, spent on the riskiest change. Try a labmate, a campus research computing group, or the [US-RSE community](https://us-rse.org/).
+4. **A fresh AI session.** Ask a session that has not seen your conversation to look for errors in the diff. It gives you leads, not approval.
 
-Honest note: some research guidance (Wilson et al., *Good Enough Practices*) **drops** formal review for solo/short-term work. The goal for solo devs is therefore **lightweight substitutes that are worth the effort - not big-team ceremony imposed on one person.**
+AI makes the solo case harder in one way: you now receive code that nobody in the room has thought through. The [explain-it test](../PROTOCOL.md#layer-2---author-self-review) is how you put a person back in the room.
 
----
+## Working as a team
 
-## Team review (2-6 people)
+- **One reviewer per change is usually enough.** At Google, [fewer than 25% of changes have more than one](https://doi.org/10.1145/3183519.3183525).
+- **Rotate reviewers,** so that knowledge spreads and nobody becomes the bottleneck.
+- **Review within one business day.**
+- **The author owes the reviewer a reviewable change:** small, tested, explained, with the AI-written and least certain parts pointed out. Generating a large change is now cheap, and reviewing it is not. Sending unread AI output to a colleague moves your work onto them.
+- **Use [CODEOWNERS](../templates/CODEOWNERS.example)** when certain files need a certain person.
+- **Count review as real work,** in planning and in credit.
 
-- **One required reviewer per PR** is the sweet spot.
-- **Rotate the reviewer role** so knowledge spreads and no one person becomes a bottleneck (fixes bus-factor).
-- Keep PRs small; hold the **one-business-day** response norm.
-- As the team grows: add `CODEOWNERS` (auto-route to the right approver), explicit review SLAs, and a readability/ownership split. **Avoid central approval boards**: evidence (DORA) shows they make delivery slower *and* less stable.
-- **Cross-team changes** (shared libraries, APIs): **dual approval**: the owning team approves the contract/implementation, the consuming team confirms it meets their needs.
+## Is review still working?
 
-## Solo review - the four substitutes
+Review decays quietly into clicking "approve". In a study of 33,596 AI-written pull requests on GitHub, [61% had no recorded review](https://doi.org/10.48550/arXiv.2605.02273), and most of the reviewed ones were reviewed only by other bots.
 
-You replace the missing human with four cheap, reliable signals:
+Watch for these signs, and look at trends rather than targets:
 
-### 1. Automation as your first reviewer (the big one)
-- **Pre-commit hooks** run formatters, linters, type checks, and **secret scanning** on every commit. See [`templates/.pre-commit-config.yaml`](../templates/.pre-commit-config.yaml).
-- **CI (GitHub Actions)** runs your tests on every push/PR. It never gets tired and never skips.
-- These two catch the majority of what a human reviewer would flag for style and obvious bugs - automatically.
+| Sign | What it may mean |
+|---|---|
+| Approvals within minutes of opening | Rubber-stamping |
+| Nobody ever requests changes | Review has become a formality |
+| Pull requests wait days for a first look | Changes are too large, or the load is uneven |
+| The author cannot answer "why this way?" | [Comprehension debt](../GLOSSARY.md#ai-coding-terms) is building up |
 
-### 2. Self-review with distance
-- **Open a PR to yourself.** Do not merge straight to `main`.
-- Review the diff **the next morning**, reading it as if a stranger wrote it.
-- Walk the [review checklist](../templates/review-checklist.md) line by line.
-- Rubber-duck: explain the change out loud; the bugs surface when you hear yourself.
+Test coverage and linter counts are easy to collect, but they do not tell you that the code is right. Do not make them the goal.
 
-### 3. An occasional human
-- A **monthly 30-minute review** with a peer: a colleague, a collaborator, or someone found through a community like [US-RSE](https://us-rse.org/) or a departmental code clinic. US-RSE is a professional community for research software engineers - not a review service - but it is a good place to find someone willing to exchange reviews.
-- **Pair or mob** on the tricky parts - Google explicitly counts qualified pair-programming as satisfying review.
-- You do not need a human on *every* change - just on the risky ones.
-
-### 4. An AI reviewer as the fast first line
-- CodeRabbit / GitHub Copilot review / Cursor can do a 24/7 first pass - nits, obvious bugs, "did you consider...".
-- **Never** treat it as sign-off. It hallucinates and misses domain logic. Augment, do not replace. (See [reviewing AI code](02-reviewing-ai-code.md).)
+**Solo version:** did you read the diff after a break? Did you merge within a minute of opening it? Could you explain last month's change today?
 
 ---
 
-## Solo checklist (print this)
-
-Before you merge your own work:
-- [ ] Pre-commit + CI are green (tests, lint, secret scan)
-- [ ] I opened a PR and read the full diff myself, after a break
-- [ ] PR description says what/why/how-to-test
-- [ ] I can explain every line - including anything AI wrote
-- [ ] No secrets, no PHI in code/logs/tests
-- [ ] For sensitive code: I did a 15-min adversary pass ([details](03-adversarial-review.md))
-- [ ] Risky changes got a human or AI second opinion
+Back to the [Protocol](../PROTOCOL.md) · Practice: [Level 1](../tutorial/level-1-feedback.md)

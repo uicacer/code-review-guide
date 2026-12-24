@@ -1,38 +1,28 @@
-<!--
-Pull request template.
-To use: save as .github/pull_request_template.md in your repo.
-GitHub will pre-fill every new PR with this. Delete the italic hints as you fill it in.
--->
+<!-- Copy to .github/pull_request_template.md. GitHub then fills it into every new pull request. -->
 
-## What changed
-<!-- One short paragraph. What does this PR do? -->
+## What and why
+<!-- One short paragraph. Link the issue or plan. -->
 
-## Why
-<!-- Link an issue, or explain the motivation. -->
+## How it works, in my own words
+<!-- Two or three sentences, written by you and not by the AI. If this is hard to write, the change is not ready. -->
 
-## How to test
-<!-- Steps a reviewer can follow to verify it works. -->
+## How I know it is right
+<!-- The command you ran and its output. For a scientific result, name the independent check: a hand-worked case, a published value, a second tool. -->
 
-## Proof it runs
-<!-- Paste test output, a screenshot, or logs. "It compiles" is not proof. -->
+## Where to look
+<!-- The parts that are risky, or that you are least sure about. -->
 
-## Type of change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Breaking change (schema / API / data format)
-- [ ] Infrastructure / config
-- [ ] Docs
+## AI use
+- [ ] No AI
+- [ ] AI-assisted. Tool, and which parts:
+- [ ] I can explain every part of this change
 
-## AI disclosure
-- [ ] No AI assistance
-- [ ] AI-assisted - the parts I am least sure about: <!-- name files/functions -->
-<!-- I have read and understood every line I am submitting. -->
+## Sensitive data and access
+<!-- Delete this section only if the change touches no data, logins, permissions, or models. -->
+- [ ] No secrets in the code or history
+- [ ] No real patient or restricted data in code, logs, errors, URLs, or tests
+- [ ] Access is limited to what the change needs
+- [ ] Someone other than the author did the STRIDE-lite pass (solo: I did it, out loud, with a timer)
 
-## Security & PHI checklist (required if this touches data / auth / patient info)
-- [ ] No secrets (keys, passwords, tokens) in the code or history
-- [ ] No PHI in logs, errors, URLs, or test data; test fixtures use synthetic data
-- [ ] Access is least-privilege; data encrypted at rest and in transit
-- [ ] I ran a STRIDE-lite adversary pass (see docs/03-adversarial-review.md)
-
-## Rollback plan
-<!-- How do we revert this if it breaks production? -->
+## How to undo it
+<!-- "Revert this commit", unless it changes data, a schema, or infrastructure. -->
