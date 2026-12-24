@@ -20,7 +20,7 @@ The common thread is a **perception gap**: AI inflates confidence faster than co
 
 ### Comprehension debt
 
-Borrowing from *technical debt*: **comprehension debt** is the gap between what your system *does* and what any human actually *understands*. Agent-generated code accrues it fast and silently — each piece looks clean, so nothing trips your correction reflex. Unpaid, it destroys the [bus factor](../GLOSSARY.md#review-culture--process-terms) (nobody can safely change the code), makes review theatre (you cannot verify what you do not understand), and — for [PHI](../GLOSSARY.md#health-data-terms) or production systems — turns a bug into a breach you never saw coming. **Comprehension is not a nice-to-have; it is the safety property.**
+**Comprehension debt** — a term used by Jason Gorman (2025) and Addy Osmani (2026) — is the gap between what your system *does* and what any human actually *understands*: the comprehension analogue of technical debt. Agent-generated code accrues it fast and silently — each piece looks clean, so nothing trips your correction reflex. Unpaid, it destroys the [bus factor](../GLOSSARY.md#review-culture--process-terms) (nobody can safely change the code), makes review theatre (you cannot verify what you do not understand), and — for [PHI](../GLOSSARY.md#health-data-terms) or production systems — turns a bug into a breach you never saw coming. **Comprehension is not a nice-to-have; it is the safety property.**
 
 ---
 
@@ -104,6 +104,7 @@ Solo, you *are* every stage of this loop, so the discipline matters more, not le
 - Do Users Write More Insecure Code with AI Assistants? — Perry et al., Stanford (arXiv 2022 / ACM CCS 2023) — https://arxiv.org/abs/2211.03622
 - 2025 GenAI Code Security Report — Veracode, 2025 — https://www.veracode.com/resources/analyst-reports/2025-genai-code-security-report/
 - AI Copilot Code Quality (2025) — GitClear — https://www.gitclear.com/ai_assistant_code_quality_2025_research
+- Your Brain on ChatGPT: Accumulation of Cognitive Debt… — Kosmyna et al., MIT Media Lab, Jun 2025 (preprint, not peer-reviewed) — https://arxiv.org/abs/2506.08872
 - The 70% Problem — Addy Osmani, Dec 2024 — https://addyo.substack.com/p/the-70-problem-hard-truths-about
 - Beyond the 70% — Addy Osmani, Mar 2025 — https://addyo.substack.com/p/beyond-the-70-maximizing-the-human
 - Claude Code best practices (explore → plan → code → commit) — Anthropic — https://code.claude.com/docs/en/best-practices
