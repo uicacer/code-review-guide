@@ -12,8 +12,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **[templates/](templates/)**: reusable artifacts: PR template, review checklist, `.pre-commit-config.yaml`, CODEOWNERS example, GitHub Actions CI workflow
 - **[exercises/](exercises/)**: hands-on exercises with answer keys for tutorial Levels 1 to 3 (Level 0 uses GitHub Skills)
 - **[GLOSSARY.md](GLOSSARY.md)**: plain-language definitions for every term used in the docs
-- **[slides/](slides/)**: the talk version of the protocol - `Code_Review_Guide.pptx` (the deck shared as Google Slides, linked from README.md) and `code-review-protocol.md` (its Markdown source)
-
 ## Running the sample project
 
 The only executable code is the Level 2 review exercise. Its tests are plain `pytest` with no dependencies:
@@ -53,4 +51,3 @@ When adding or revising content, maintain these invariants:
 - Any new layer-5 requirement must also appear in `templates/review-checklist.md`.
 - Tutorial levels must stay sequential; each level references the previous and next.
 - The protocol summary table in README.md must stay in sync with PROTOCOL.md.
-- `slides/code-review-protocol.md` and `slides/Code_Review_Guide.pptx` are two renderings of the same talk; keep them in sync when either changes.

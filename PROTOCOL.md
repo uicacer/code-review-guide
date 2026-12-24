@@ -6,6 +6,8 @@
 
 **Golden rule (from [Google eng-practices](https://google.github.io/eng-practices/review/reviewer/standard.html)):** *Approve a change once it improves the overall [code health](GLOSSARY.md#review-culture--process-terms) of the system - do not demand perfection.* Review is for correctness, security, and shared understanding, not personal taste.
 
+**Why this matters now.** When an AI can write in two hours what used to take a year, the scarce skill is no longer writing code but *understanding, trusting, and verifying* it. That is the theme of this whole guide: every layer below exists to keep a human genuinely understanding, and accountable for, what ships. The point is not to slow you down for its own sake. It is that a project you finish in two months and understand beats one you finish in two hours and do not.
+
 ---
 
 ## The layers at a glance

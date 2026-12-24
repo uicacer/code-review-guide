@@ -109,6 +109,7 @@ Solo, you *are* every stage of this loop, so the discipline matters more, not le
 - 2025 GenAI Code Security Report - Veracode, 2025 - https://www.veracode.com/resources/analyst-reports/2025-genai-code-security-report/
 - AI Copilot Code Quality (2025) - GitClear - https://www.gitclear.com/ai_assistant_code_quality_2025_research
 - Your Brain on ChatGPT: Accumulation of Cognitive Debt… - Kosmyna et al., MIT Media Lab, Jun 2025 (preprint, not peer-reviewed) - https://arxiv.org/abs/2506.08872
+- Faster but Not Wiser: Copilot decouples programming performance from code comprehension - Qiao et al., 2025 - https://arxiv.org/abs/2511.02922
 - The 70% Problem - Addy Osmani, Dec 2024 - https://addyo.substack.com/p/the-70-problem-hard-truths-about
 - Beyond the 70% - Addy Osmani, Mar 2025 - https://addyo.substack.com/p/beyond-the-70-maximizing-the-human
 - Claude Code best practices (explore → plan → code → commit) - Anthropic - https://code.claude.com/docs/en/best-practices
@@ -125,4 +126,4 @@ Solo, you *are* every stage of this loop, so the discipline matters more, not le
 
 ---
 
-*Part of the [Code Review guide](../README.md). Back to the [Protocol](../PROTOCOL.md) · [Reviewing AI code](02-reviewing-ai-code.md) · [Adversarial review](03-adversarial-review.md).*
+*Part of the [Understand First guide](../README.md). Back to the [Protocol](../PROTOCOL.md) · [Reviewing AI code](02-reviewing-ai-code.md) · [Adversarial review](03-adversarial-review.md).*
