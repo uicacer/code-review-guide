@@ -155,4 +155,4 @@ Everything here applies solo, unchanged - you are setting up the stage on which 
 
 ---
 
-*Part of the [Code Review guide](../README.md). Back to the [Protocol](../PROTOCOL.md).*
+*Part of the [Understand First guide](../README.md). Back to the [Protocol](../PROTOCOL.md).*
