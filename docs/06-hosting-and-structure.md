@@ -64,7 +64,7 @@ my-project/
 | Large data and results | Institutional storage or [DVC](https://dvc.org/), with instructions in the README |
 | Notebook outputs | Strip them with `nbstripout`. Outputs can contain data. |
 
-For environments, containers, data versioning, and licensing in depth, see the companion workshop: https://github.com/uicacer/Best_Practices_In_Research_Software_Development
+For environments, data management, and licensing in depth, see The Turing Way: https://book.the-turing-way.org/reproducible-research/reproducible-research
 
 ---
 
