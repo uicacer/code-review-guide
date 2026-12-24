@@ -5,9 +5,9 @@ This PR is a good example of AI output that looks clean but is unsafe. Here are 
 ## The problems
 
 1. **PHI written to logs (Information disclosure).**
-   `logger.info(f"Ingesting patient {patient['name']} MRN {patient['identifier']}")` writes the patient name and medical record number into application logs, which are usually not treated as PHI storage and may be shipped to third-party log systems. This is a reportable HIPAA exposure.
+   `logger.info(f"Ingesting patient {patient['name']} MRN {patient['identifier']}")` writes the patient name and medical record number into application logs, which are usually not treated as PHI storage and may be shipped to third-party log systems. If those logs reach people or services that are not permitted to see PHI, HIPAA presumes a breach unless a formal risk assessment shows otherwise. If this has already run on real data, tell your privacy office.
    - STRIDE: **I** (Information disclosure). Layer: **5**.
-   - Fix: log a non-identifying handle only, for example `logger.info("Ingesting patient %s", patient["id"])`, and confirm the id is an internal identifier, not an MRN.
+   - Fix: do not log anything that identifies the patient. A FHIR `id` can itself count as an identifier, so log a count or a run number instead, for example `logger.info("Ingested 1 patient record")`.
 
 2. **Hallucinated import and function call (AI red flag).**
    `from fhir.resources import validate_bundle` does not exist. The `fhir.resources` library has no `validate_bundle` function. The AI invented a plausible-looking API. The code would fail on import, which also tells you the author's claim of "tested locally, works" is false.
@@ -31,7 +31,7 @@ This PR is a good example of AI output that looks clean but is unsafe. Here are 
 
 ## Example review comments
 
-- `issue (blocking): this logs patient name and MRN. That puts PHI in application logs, which is a HIPAA exposure. Please log only a non-identifying id.`
+- `issue (blocking): this logs patient name and MRN. That puts PHI in application logs, which are usually not approved for it. Please log a count or a run number instead.`
 - `issue (blocking): from fhir.resources import validate_bundle refers to a function that does not exist, so this module cannot be imported. This looks like a hallucinated API. How was this "tested locally"? Please remove it and use a real validation path.`
 - `issue (blocking): the IAM policy grants Action "*" on Resource "*". Please scope it to dynamodb:PutItem on this table's ARN (least privilege).`
 - `issue (blocking): bundle["entry"][0] will raise on an empty or malformed bundle. Please validate the input shape before indexing.`
@@ -41,7 +41,6 @@ This PR is a good example of AI output that looks clean but is unsafe. Here are 
 
 ```python
 import logging
-import boto3
 
 logger = logging.getLogger(__name__)
 
@@ -54,12 +53,12 @@ def ingest_patient(bundle, table):
     entries = bundle.get("entry") or []
     if not entries:
         raise ValueError("bundle has no entries")
-    patient = entries[0].get("resource")
-    if not patient or "id" not in patient:
+    patient = entries[0].get("resource") or {}
+    if patient.get("resourceType") != "Patient" or "id" not in patient:
         raise ValueError("first entry is not a valid patient resource")
 
-    logger.info("Ingesting patient %s", patient["id"])  # internal id only, no PHI
     table.put_item(Item=patient)
+    logger.info("Ingested 1 patient record")  # a count, no identifiers
     return patient["id"]
 ```
 
@@ -95,14 +94,28 @@ class FakeTable:
 
 def test_ingests_valid_patient():
     table = FakeTable()
-    bundle = {"entry": [{"resource": {"id": "synthetic-001"}}]}
+    patient = {"resourceType": "Patient", "id": "synthetic-001"}
+    bundle = {"entry": [{"resource": patient}]}
     assert ingest_patient(bundle, table) == "synthetic-001"
-    assert table.items == [{"id": "synthetic-001"}]
+    assert table.items == [patient]
 
 
 def test_rejects_empty_bundle():
     with pytest.raises(ValueError):
         ingest_patient({"entry": []}, FakeTable())
+
+
+def test_logs_no_identifiers(caplog):
+    patient = {
+        "resourceType": "Patient",
+        "id": "synthetic-001",
+        "name": [{"family": "Testperson"}],
+        "identifier": [{"value": "MRN-0000"}],
+    }
+    with caplog.at_level("DEBUG"):
+        ingest_patient({"entry": [{"resource": patient}]}, FakeTable())
+    for secret in ("synthetic-001", "Testperson", "MRN-0000"):
+        assert secret not in caplog.text
 ```
 
 ## What you practiced

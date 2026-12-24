@@ -1,18 +1,14 @@
 # Exercises
 
-Hands-on practice for the [tutorial](../tutorial/). Each exercise lets you practice a level's skill on real material in this repository, so you do not need a project of your own. Every exercise has an answer key, but try it yourself first.
+Four short exercises on real files in this repository, so you do not need a project of your own. Read `TASK.md`, write your answers down, and only then open `answer-key.md`.
 
-| Exercise | Practices | Tutorial level |
+| Exercise | What you practice | Time |
 |---|---|---|
-| [level-1-feedback/](level-1-feedback/) | Rewriting review comments in the Conventional Comments style, kindly and clearly | [Level 1](../tutorial/level-1-feedback.md) |
-| [level-2-review/](level-2-review/) | A full priority-order review of a small project: run the automation, then find what the tests miss | [Level 2](../tutorial/level-2-systematic.md) |
-| [level-3-ai-phi/](level-3-ai-phi/) | Reviewing an AI-generated pull request that touches patient data: find the bugs, run a STRIDE-lite adversary pass | [Level 3](../tutorial/level-3-expert-and-ai.md) |
+| [level-1-feedback](level-1-feedback/TASK.md) | Turning bad review comments into useful ones | 10 min |
+| [level-2-review](level-2-review/TASK.md) | Finding three bugs behind a green check | 15 min |
+| [level-3-silent-error](level-3-silent-error/TASK.md) | Catching a wrong scientific result in clean, tested, AI-style code | 10 min |
+| [level-3-ai-phi](level-3-ai-phi/TASK.md) | Attacking an AI-written pull request that handles patient data | 15 min |
 
-> Level 0 (Git and pull-request mechanics) is best practiced with GitHub's own interactive courses, linked from [Level 0](../tutorial/level-0-mechanics.md). There is no exercise for it here.
+Levels 2 and 3 use Python and `pytest` (`pip install pytest`). You can also solve them by reading alone. Level 0 has no exercise here, because [GitHub's own courses](../tutorial/level-0-mechanics.md#do-it) cover it.
 
-## How to use an exercise
-1. Open the exercise folder and read its `TASK.md`.
-2. Do the task yourself. Write your answers down (comments, a list of issues, a fix).
-3. Only then open `answer-key.md` and compare.
-
-All sample data in these exercises is synthetic. None of it is real patient information, and none of it should ever be replaced with real patient information.
+All data is synthetic. Never replace it with real patient data.

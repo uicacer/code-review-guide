@@ -1,30 +1,23 @@
-# CODEOWNERS example - for teams (not needed for solo projects).
+# Copy to .github/CODEOWNERS. For teams; not needed when you work alone.
 #
-# What it does: automatically requests a review from the right person/team when
-# a PR touches files they own, and (with branch protection) requires their
-# approval before merge. This is how larger/cross-team review scales without a
-# central bottleneck.
-#
-# To use: save as .github/CODEOWNERS (or CODEOWNERS at repo root).
-# Syntax: <path pattern>   <@user or @org/team>
-# Later matches win, so put general rules first and specific rules last.
-#
+# GitHub asks these people for a review when their files change. With branch
+# protection on, it can also require their approval.
+# The LAST matching line wins, so put general rules first and specific ones last.
 # Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
-# Default owner for everything (fallback)
-*                           @your-org/review-team
+# Everything
+*                       @your-org/review-team
 
-# Data pipeline / anything touching PHI - require the security champion too
-/pipelines/                 @your-org/review-team @the-security-champion
-/healthlake/                @your-org/review-team @the-security-champion
-/**/fhir_mapping/           @your-org/review-team @the-security-champion
+# Sensitive data: also the person who carries the security lens
+/pipelines/             @your-org/review-team @security-champion
 
-# ML / model code
-/models/                    @the-ml-lead
+# Models
+/models/                @ml-lead
 
-# Infrastructure (AWS, CI config) - higher-stakes, require infra owner
-/infrastructure/            @the-infra-owner
-/.github/workflows/         @the-infra-owner
+# Infrastructure and CI
+/infrastructure/        @infra-owner
+/.github/               @infra-owner
 
-# Docs can be owned more loosely
-/docs/                      @your-org/review-team
+# Instructions and settings for coding agents: these change what the agent does
+/AGENTS.md              @your-org/review-team
+/.claude/               @your-org/review-team

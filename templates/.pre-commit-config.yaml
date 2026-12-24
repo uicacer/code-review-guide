@@ -1,56 +1,49 @@
-# Starter pre-commit config (Python-oriented; adapt for other languages).
+# Layer 1 of the protocol: checks that run every time you commit.
 #
-# What this does: runs these checks automatically every time you `git commit`.
-# If any fail, the commit is blocked until you fix the issue - so problems never
-# enter history. This is "Layer 1" of the Code Review Protocol and your most
-# important safety net when working solo.
-#
-# One-time setup:
+# Set up once, in your project's top folder:
 #   pip install pre-commit
-#   pre-commit install            # installs the git hook
-#   pre-commit run --all-files    # run against the whole repo once
+#   pre-commit install            # run the checks at every commit
+#   pre-commit run --all-files    # check everything once
+#   pre-commit autoupdate         # move to newer versions of the checks
 #
+# Written for Python. The first and last blocks work for any language.
 # Docs: https://pre-commit.com/
 
 repos:
   # General hygiene
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
-      - id: trailing-whitespace
-      - id: end-of-file-fixer
+      - id: check-added-large-files   # keeps data files out of Git
       - id: check-merge-conflict
-      - id: check-added-large-files      # blocks accidentally committing big/data files
       - id: check-yaml
-      - id: check-json
-      - id: detect-private-key           # blocks committing private keys
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
 
-  # Formatter - rewrites code to one consistent style (no more style debates)
-  - repo: https://github.com/psf/black
-    rev: 24.10.0
-    hooks:
-      - id: black
-
-  # Linter - flags likely mistakes without running the code
+  # Linter and formatter
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.4
+    rev: v0.17.8
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
+      - id: ruff-format
 
-  # Security linter (SAST) for Python - flags common vulnerability patterns
+  # Security linter: common vulnerability patterns, medium severity and above
   - repo: https://github.com/PyCQA/bandit
-    rev: 1.8.0
+    rev: 1.9.4
     hooks:
       - id: bandit
-        args: ["-ll"]                    # report medium severity and above
+        args: ["-ll"]
 
-  # Secret scanner - blocks passwords/keys/tokens from being committed
+  # Notebooks: remove outputs, which can contain data
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.2
+    hooks:
+      - id: nbstripout
+
+  # Secret scanner: blocks passwords, keys, and tokens
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.21.2
+    rev: v8.30.1
     hooks:
       - id: gitleaks
-
-# Optional additions as a project matures:
-#   - mypy (type checking)
-#   - a notebook cleaner (nbstripout) if you commit Jupyter notebooks

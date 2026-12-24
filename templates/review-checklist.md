@@ -1,79 +1,71 @@
 # Review Checklist
 
-A printable checklist for the human layers of the [protocol](../PROTOCOL.md). Go in order; do not sweat the small stuff until the big stuff is clear. New terms: [Glossary](../GLOSSARY.md).
+Go from top to bottom. Settle the big things before the small ones. This page follows the [protocol](../PROTOCOL.md). New words are in the [Glossary](../GLOSSARY.md).
 
----
+## Every change (Layer 4)
 
-## Layer 4 - Human review (every PR)
+**Correctness and design**
+- [ ] It solves the stated problem, and does nothing unrelated.
+- [ ] The method is right: formula, units, assumptions, statistical test.
+- [ ] I tried to break it: empty, zero, negative, missing, duplicated, very large.
+- [ ] It fits the existing code and does not repeat it.
 
-**Correctness & design**
-- [ ] Does it actually solve the stated problem?
-- [ ] Alignment: does it do exactly what it claims, with no unrelated or tangled changes?
-- [ ] Does it fit the existing architecture (not fight it)?
-- [ ] Edge cases handled: empty input, nulls, errors, boundaries?
-- [ ] Idempotent / safe to run twice where that matters?
+**Tests and proof**
+- [ ] The tests cover the edge cases, not only the easy ones.
+- [ ] Expected values come from somewhere independent, not from the code's own output.
+- [ ] No test was weakened or deleted to make CI pass.
+- [ ] There is evidence that it ran: the command and its output.
 
-**Tests**
-- [ ] Tests exist for the new logic?
-- [ ] They cover the edge cases, not just the happy path?
-- [ ] Is there *proof it ran* (output/screenshot), not just "it compiles"?
+**Understanding**
+- [ ] The author can explain what it does, what could make it wrong, and how we know that it is not.
+- [ ] A new lab member could follow it in six months.
+- [ ] Non-obvious choices and constants have a reason or a source.
 
-**Readability**
-- [ ] Will a stranger understand this in 6 months?
-- [ ] Names clear? No dead or commented-out code?
-- [ ] Non-obvious decisions explained (a short "why" comment)?
+**AI-written parts**
+- [ ] Every new package and function exists, is the one intended, and is pinned.
+- [ ] The author said what the AI wrote and what they are least sure about.
+- [ ] The defaults that the AI chose were listed and accepted.
 
-**Size & style**
-- [ ] Under ~400 changed lines (if not, ask to split)?
-- [ ] Style/formatting is automated - I am not commenting on it.
+**Size**
+- [ ] Under about 400 changed lines. If not, ask for a split.
 
-**Process**
-- [ ] Comments use Conventional Comments (`issue:`, `suggestion:`, `nitpick:`, ...) with `(blocking)`/`(non-blocking)`.
-- [ ] Responding within one business day.
+## Sensitive changes (Layer 5)
 
----
+For PHI or other sensitive data, logins, permissions, de-identification, secure environments, and the inputs and outputs of models.
 
-## Layer 5 - Adversarial & PHI pass (data / auth / PHI / ML / secure compute)
+**STRIDE-lite, with the attacker hat on**
+- [ ] **S**poofing: could someone pretend to be another user or service?
+- [ ] **T**ampering: could someone change data they should not?
+- [ ] **R**epudiation: would a log show who did what?
+- [ ] **I**nformation disclosure: could sensitive data leak through logs, errors, URLs, or test files?
+- [ ] **D**enial of service: could one bad input or a flood of requests bring it down?
+- [ ] **E**levation of privilege: could someone gain more access than intended?
 
-**STRIDE-lite - attacker hat on:**
-- [ ] **S**poofing - could someone impersonate a user/service here?
-- [ ] **T**ampering - could someone change data they should not?
-- [ ] **R**epudiation - is there a log proving who did what?
-- [ ] **I**nformation disclosure - any PHI leak in logs, errors, URLs, test data?
-- [ ] **D**enial of service - could this be overwhelmed or crashed?
-- [ ] **E**levation of privilege - could someone gain more access than intended?
+**Data and access**
+- [ ] No secrets in the code or its history.
+- [ ] Test data is synthetic. No real records.
+- [ ] Permissions are the minimum needed, with no wildcards.
+- [ ] Data is encrypted at rest and in transit (TLS 1.2 or newer), and audit logs are on.
+- [ ] All outside input is checked before use, including text from a model.
 
-**Secrets & data**
-- [ ] No secrets (keys/passwords/tokens) in code or git history (secret scan clean)?
-- [ ] Test fixtures use **synthetic** data - no real patient records / MRNs?
-- [ ] PHI absent from logs, error messages, URLs, metrics, and resource tags?
+**AI tools and agents**
+- [ ] The tools used are approved for this kind of data.
+- [ ] The agent could not read the sensitive data or any credentials.
 
-**Access & crypto**
-- [ ] Least-privilege IAM (no wildcard permissions)?
-- [ ] Encrypted at rest (KMS) and in transit (TLS 1.2+)?
-- [ ] Audit logging (e.g., CloudTrail) on?
+**Defender**
+- [ ] For each risk: would our logs or alerts show it? If not, a detection gap is recorded.
 
-**Inputs & dependencies**
-- [ ] All external input validated (incl. FHIR search params); injection-safe?
-- [ ] New dependencies actually exist, are pinned, and scanned for vulnerabilities?
-- [ ] Any AI-generated section verified for hallucinated APIs / insecure defaults?
+## If it trains or runs a model
 
-**Blue-team follow-up**
-- [ ] For each risk found: would our logs/alerts catch it? If not → detection gap filed.
+- [ ] Training and test data are split by patient or subject, before any scaling or selection.
+- [ ] Seeds, environment, data version, and model version are recorded.
+- [ ] A [model card](https://arxiv.org/abs/1810.03993) and a [datasheet](https://arxiv.org/abs/1803.09010) exist, or are updated.
+- [ ] Someone will notice if performance drifts after release.
 
----
+## Solo quick pass
 
-## ML / reproducibility (if the PR trains or serves a model)
-- [ ] No train/test leakage; split at the patient level?
-- [ ] Seeds fixed; environment pinned; data + model versioned?
-- [ ] Model card + dataset datasheet present/updated?
-- [ ] Drift/monitoring considered for anything deployed?
-
----
-
-## Solo quick-pass
-When you are the only developer, before merging your own PR:
-- [ ] Pre-commit + CI green
-- [ ] Read my own diff after a break, by this checklist
-- [ ] 15-min attacker pass (out loud) on anything touching data
-- [ ] I can explain every line, including anything AI wrote
+- [ ] Hooks and CI are green.
+- [ ] I read my own diff after a break, from top to bottom of this list.
+- [ ] I passed the explain-it test without looking at the code.
+- [ ] I checked at least one result by hand.
+- [ ] For sensitive changes: 15 minutes as the attacker, out loud, and the privacy or security office is involved.

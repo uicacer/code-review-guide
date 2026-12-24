@@ -1,96 +1,66 @@
-# Level 3 - Expert: AI Code & Adversarial Review
+# Level 3 - AI Code and Attackers
 
-**Goal:** handle the two hardest, highest-stakes cases - reviewing **AI-generated code**, and doing a security/PHI **adversarial pass** (Layer 5) - and start mentoring others.
+**Goal:** review code that nobody typed, and check sensitive code the way an attacker would. Before this: [Level 2](level-2-systematic.md).
 
-> Prerequisite: [Levels 0-2](level-0-mechanics.md). All terms in the [Glossary](../GLOSSARY.md).
-> Practice it: [exercises/level-3-ai-phi](../exercises/level-3-ai-phi/).
+## Part A - When an agent wrote it
 
----
+AI-written code is usually tidy, well commented, and confident. Those are the signs we normally use to trust code, so they no longer help. Three problems hide behind them:
 
-## Part A - Reviewing AI-generated code
+1. **The silent error.** It runs, it looks right, and the number is wrong.
+2. **The invented part.** A package, function, or option that does not exist.
+3. **The missing owner.** Nobody can say why it works.
 
-Most code will soon be written with an [AI coding assistant](../GLOSSARY.md#ai-coding-terms) (Copilot, Claude, Cursor, Gemini). This does **not** lower the review bar - it raises it.
+Each one has a simple answer:
 
-**The one principle:** *Treat AI output like a pull request from an eager, fast, over-confident junior developer. It must be verified. You are accountable for every line - a computer cannot be held accountable.*
-
-### Why AI code needs extra scrutiny (the evidence)
-- It is often **"[almost right](../GLOSSARY.md#ai-coding-terms)"**: looks clean, reads well, but is subtly wrong. The hardest kind to catch.
-- **~45%** of AI-generated code had security flaws in large-scale testing; newer models were no safer.
-- [**Automation bias**](../GLOSSARY.md#ai-coding-terms): in a controlled study, experienced developers were *19% slower* with AI but *believed* they were *20% faster*. We systematically over-trust it.
-- The "[70% problem](../GLOSSARY.md#ai-coding-terms)": AI nails the first 70%; the last 30% (edge cases, correctness, fit) is exactly where review earns its keep.
-
-### What to focus on (vs human code)
-Assume the author may not fully understand the diff. So:
-
-| Spend LESS time on (tools handle it) | Spend MORE time on (only a human can) |
+| Problem | What you do |
 |---|---|
-| Style, naming, formatting | **Intent**: does it solve the *real* problem? |
-| Lint-level issues | **Edge cases**: empty input, nulls, error paths |
-| | **Security paths**: auth, input validation, [secrets](../GLOSSARY.md#security-terms), [injection](../GLOSSARY.md#security-terms) |
-| | [**Hallucinated**](../GLOSSARY.md#ai-coding-terms) **APIs**: does that function/library actually exist? |
-| | **Duplication**: AI adds code instead of reusing; watch for copy-paste |
-| | **Proof it ran**: tests and output, not "it compiles" |
+| Silent error | Compare with a value that you worked out **without the code**. See [six independent checks](../docs/05-research-code.md#six-independent-checks). |
+| Invented part | Run it, and look up every unfamiliar import in the official documentation. |
+| Missing owner | The explain-it test: what does it do and why, what would make it wrong, and how do we know that it is not? |
 
-### AI red flags
-- An import/dependency you do not recognize → confirm it exists and is pinned to a version.
-- Permissions or scopes widened "to make it work."
-- Confident code with **no tests**.
-- Error handling that silently swallows failures.
-- [PHI](../GLOSSARY.md#health-data-terms) or secrets in logs, test data, or examples.
+### Worked example
 
-### AI *reviewer* tools (CodeRabbit, Copilot review)
-Use them as a **fast first pass** that clears 70-80% of low-hanging fruit - then a human signs off on logic, security, and design. **Augment, never replace.** Full detail: [Reviewing AI code](../docs/02-reviewing-ai-code.md).
+An agent was asked for a standard deviation "for our sample of 5 mice", and wrote:
 
-### Hands-on
-- Read Addy Osmani's "**The 70% Problem**" - https://addyo.substack.com/p/the-70-problem-hard-truths-about
-- Take an AI-generated PR, find the hidden bug, and **add the missing test.**
+```python
+def spread(values):
+    """Return the standard deviation of the sample."""
+    return np.std(values)
+```
 
----
+It runs, it reads well, and the docstring says "sample". But `np.std` divides by *n* unless told otherwise, and a sample needs *n* - 1.
 
-## Part B - Adversarial & PHI review (Layer 5)
+**Check by hand:** for 1, 2, 3, 4, 5, the mean is 3 and the squared distances add up to 10. The sample standard deviation is √(10/4) = 1.58. The code returns √(10/5) = 1.41. The fix is `np.std(values, ddof=1)`.
 
-For any code touching **patient data, authentication, data access, de-identification, a secure compute environment, or ML inputs/outputs.** Plain-language deep dive: [Adversarial review](../docs/03-adversarial-review.md).
+A test that the agent wrote by copying its own output, 1.41, would have been green forever.
 
-### What "adversarial" means
-Normal review asks *"does this work?"* [**Adversarial review**](../GLOSSARY.md#the-adversarial-redblue-team-terms) asks *"how would someone **abuse** this?"* You deliberately put on the [**attacker hat**](../GLOSSARY.md#the-adversarial-redblue-team-terms) - think like a hacker for a few minutes - because builders and attackers notice different things.
+**Do it:** [Exercise: the silent error](../exercises/level-3-silent-error/TASK.md) (10 minutes).
 
-### STRIDE-lite - a beginner's security checklist
-[**STRIDE**](../GLOSSARY.md#the-adversarial-redblue-team-terms) is six categories of threat. Ask one yes/no question per letter:
-- **S**poofing - could someone pretend to be another user/service here?
-- **T**ampering - could someone change data they should not?
-- **R**epudiation - if someone did something bad, would we have a log proving it?
-- **I**nformation disclosure - could this leak [PHI](../GLOSSARY.md#health-data-terms) (in logs, errors, URLs, test data)?
-- **D**enial of service - could someone overwhelm or crash this?
-- **E**levation of privilege - could someone gain more access than intended?
+### If you are the one using the agent
 
-### Red vs blue, in one line each
-- [**Red team**](../GLOSSARY.md#the-adversarial-redblue-team-terms) (attacker): *find the hole.*
-- [**Blue team**](../GLOSSARY.md#the-adversarial-redblue-team-terms) (defender): *for each hole, would our logs/alerts catch it?* If not → detection gap.
-- Doing both in a loop is a miniature [**purple team**](../GLOSSARY.md#the-adversarial-redblue-team-terms) - and that is all the "red/blue teaming" a research group needs.
+Review starts before the code exists. Have the agent plan first, restate the plan yourself, build in small steps, and ask where it departed from the plan. The full loop, with prompts to copy, is in [Working with AI agents](../docs/07-developing-with-ai.md#the-loop).
 
-### Hands-on
-- Read [docs/03-adversarial-review.md](../docs/03-adversarial-review.md) and the [review checklist](../templates/review-checklist.md).
-- Take a PR that touches data access and run the STRIDE-lite six questions on it out loud.
+## Part B - When it touches sensitive data
 
----
+For patient data, logins, permissions, or a model's inputs and outputs, add [Layer 5](../PROTOCOL.md#layer-5---adversarial--phi-pass-sensitive-code-only). Ask the six STRIDE questions:
 
-## Part C - Becoming a mentor (true expert level)
+- **S**poofing: could someone pretend to be someone else?
+- **T**ampering: could someone change what they should not?
+- **R**epudiation: would a log show who did it?
+- **I**nformation disclosure: could data leak through logs, errors, or test files?
+- **D**enial of service: could one bad input bring it down?
+- **E**levation of privilege: could someone get more access than intended?
 
-- **You learn review by doing review**: volume builds judgement. Review often.
-- **Shadow then be shadowed:** pair-review with a newcomer, then have them review and you review *their review*.
-- **Handle disagreement well**: see Google's "[pushback](https://google.github.io/eng-practices/review/reviewer/pushback.html)". Stay anchored to code health, not ego.
-- **Grow the team's floor:** be (or appoint) a [security champion](../GLOSSARY.md#the-adversarial-redblue-team-terms) who owns the PHI checklist and teaches it.
+For every hole that you find, ask the defender's question: **would we notice?** The details are in [Adversarial review](../docs/03-adversarial-review.md).
+
+**Do it:** [Exercise: an AI pull request with patient data](../exercises/level-3-ai-phi/TASK.md) (15 minutes).
+
+## Part C - Pass it on
+
+Review a change together with a newer colleague. Next time, let them lead while you watch. Teaching it is the best test of whether you understand it.
+
+**Solo note:** open a fresh AI session that has not seen your conversation and ask it to find errors in the diff. Then check its claims yourself. For sensitive data, play the attacker out loud for 15 minutes, and involve your security or privacy office.
 
 ---
 
-## Level 3 deliverable
-- [ ] Reviewed an AI-generated PR: found a correctness/security issue and added a test.
-- [ ] Ran a STRIDE-lite adversarial pass on a data-touching PR and filed any detection gaps.
-- [ ] Pair-reviewed with another developer.
-
-🎓 **You can now carry out every layer of the [Code Review Protocol](../PROTOCOL.md).**
-
----
-
-## Solo note
-Alone, you play both red and blue on your own diff: a timed **15-minute attacker pass** out loud, then the defender question for anything you find. For AI code, use a *second, fresh* AI session to critique what the first one wrote - a cheap independent opinion, never a substitute for your own judgement.
+Previous: [Level 2](level-2-systematic.md) · Back to the [Protocol](../PROTOCOL.md) · Go deeper: [docs](../docs/)

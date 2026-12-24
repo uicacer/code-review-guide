@@ -1,60 +1,92 @@
-# References - Annotated Reading List
+# Evidence and References
 
-The sources behind this repo, grouped by topic. All URLs were verified to load in October 2026. Start with the ⭐ items.
+What the guide rests on, how strong each piece is, and where to read more. Last checked in December 2026. This field moves fast, so check again before you quote a number in a talk.
+
+**How to read the "Kind" column:** a *controlled study* compares conditions, a *benchmark* tests models and not people, a *dataset study* looks at existing projects, and a *preprint* has not been marked as peer reviewed in the version we read.
 
 ---
 
-## Code review fundamentals
-- ⭐ **Google Engineering Practices - Code Review**: https://google.github.io/eng-practices/review/ - The canonical, free playbook. See the sub-pages: [standard](https://google.github.io/eng-practices/review/reviewer/standard.html), [speed](https://google.github.io/eng-practices/review/reviewer/speed.html), [what to look for](https://google.github.io/eng-practices/review/reviewer/), [writing comments](https://google.github.io/eng-practices/review/reviewer/comments.html), [handling comments](https://google.github.io/eng-practices/review/developer/handling-comments.html), [pushback](https://google.github.io/eng-practices/review/reviewer/pushback.html).
-- ⭐ **SmartBear/Cisco - Best Practices for Peer Code Review**: https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/ - Source of the numbers: review ≤200-400 lines, ≤60 min/session, lightweight ≈ formal at <20% cost.
-- **Modern Code Review: A Case Study at Google** (Sadowski et al., 2018) - https://sback.it/publications/icse2018seip.pdf - Review's real value is education, knowledge transfer, and ownership.
-- ⭐ **Conventional Comments**: https://conventionalcomments.org/ - The comment-labeling standard we use.
+## Research findings used in this guide
 
-## Learning the mechanics (for beginners)
-- ⭐ **GitHub Skills: Introduction to GitHub**: https://github.com/skills/introduction-to-github
-- ⭐ **GitHub Skills: Review Pull Requests**: https://github.com/skills/review-pull-requests
-- **GitHub flow**: https://docs.github.com/en/get-started/using-github/github-flow
-- **About pull request reviews**: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
-- **Understanding GitHub Actions** (CI) - https://docs.github.com/en/actions/about-github-actions/understanding-github-actions
-- **pre-commit** (hooks) - https://pre-commit.com/
+### AI and scientific code
 
-## Research software specifically
-- ⭐ **The Turing Way - Code Reviewing for Research**: https://book.the-turing-way.org/reproducible-research/reviewing - Review framed for solo/small research teams. Also: [CI for research](https://book.the-turing-way.org/reproducible-research/ci).
-- **Best Practices for Scientific Computing** (Wilson et al., 2014) - https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1001745
-- **Good Enough Practices in Scientific Computing** (Wilson et al., 2017) - https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005510 - Honest about dropping formal review for solo work (→ use substitutes).
-- **US-RSE**: https://us-rse.org/ - The US research software engineer community (peers, code-review working group).
+| Source | What it found | Kind and limits |
+|---|---|---|
+| [Piao et al. 2026](https://doi.org/10.48550/arXiv.2612.02482), RBioBench | 296 biomedical R tasks. Running their own code let agents remove nearly all crashes (2.0% of clinical attempts or fewer), but silent errors stayed at 13 to 25%. | Benchmark, preprint. Some silent errors may come from conventions the task left unstated. |
+| [O'Brien et al. 2026](https://doi.org/10.48550/arXiv.2609.22049) | 506 accounts of how researchers checked AI code: ran it 52.8%, read it 19.4%, compared with a benchmark 7.5%, tests 2.8%, colleague 2.0%. | Survey, preprint. Self-reported, one remembered task each, mostly US universities. |
+| [O'Brien et al. 2025](https://doi.org/10.48550/arXiv.2512.19644) | 868 scientists who program. The best single predictor of *feeling* productive was how many generated lines they accepted at once. | Survey, preprint. Convenience sample. It did not measure code quality. |
+| [Rawat and Flek 2026](https://doi.org/10.48550/arXiv.2604.25345) | An astrophysics agent produced implausible results on inference tasks without flagging them. | Case study, preprint. One framework, very few trials. |
+| [Dhruv et al. 2026](https://doi.org/10.48550/arXiv.2610.09995) | Fortran to C++ translation. An author-reviewer loop cost about a third as much per file as a multi-agent workflow. The benchmarks missed differences in precision handling. | Case study, preprint. One codebase, 14 runs. |
 
-## The AI era
-- ⭐ **Addy Osmani - Code Review in the Age of AI**: https://addyo.substack.com/p/code-review-in-the-age-of-ai
-- ⭐ **Addy Osmani - The 70% Problem**: https://addyo.substack.com/p/the-70-problem-hard-truths-about
-- **DORA - 2024 State of DevOps**: https://cloud.google.com/blog/products/devops-sre/announcing-the-2024-dora-report - AI adoption vs. throughput/stability.
-- **Veracode - 2025 GenAI Code Security Report**: https://www.veracode.com/resources/analyst-reports/2025-genai-code-security-report/ - ~45% of AI code had security flaws.
-- **METR - AI impact on experienced devs (RCT)**: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ - 19% slower, felt 20% faster (automation bias).
-- **GitHub - Responsible use of Copilot code review**: https://docs.github.com/en/copilot/responsible-use-of-github-copilot-features/responsible-use-of-github-copilot-code-review - Augment, do not replace.
-- **Nate Goethel (Mews), "Code generation is now cheap, code review still isn't"**: https://developers.mews.com/code-generation-is-cheap-review-remains-costly/ - Risk-tiered review (label blast radius; lighter review on low-risk PRs) and metrics to detect rubber-stamping.
-- **Daz - Code Review in the Age of AI-Augmented Development**: https://daz.is/blog/code-review-ai-augmented-development/ - The coherence problem, reviewing the plan before generation, context-sizing, and AI deviation reports.
-- **Alex Ashitkin - Code reviews in the AI era**: https://medium.com/@xqmbiuy/code-reviews-in-the-ai-era-12698f863924 - Review as live guidance of the agent, and the author/reviewer effort imbalance. (Paywalled.)
-- **Kamali, Tuna, Haratian & Tuzun (2026) - Rethinking Code Review in the Age of AI: A Vision for Agentic Code Review**: https://arxiv.org/abs/2605.17548 - A research vision for agentic, lifecycle-wide review; source of the "human control point", alignment/scope, and impact framing. (Vision paper, not an empirical study.)
+### Understanding
 
-## Security, adversarial & health data
-- ⭐ **OWASP Code Review Guide**: https://owasp.org/www-project-code-review-guide/
-- **OWASP Top 10 (2025)**: https://owasp.org/www-project-top-ten/
-- **OWASP Top 10 for LLM Applications (2025)**: https://genai.owasp.org/llm-top-10/
-- **Threat Modeling AI/ML Systems**: Microsoft - https://learn.microsoft.com/en-us/security/engineering/threat-modeling-aiml
-- **STRIDE (Threat Modeling Tool)**: Microsoft - https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
-- **Threat Modeling Process**: OWASP - https://community.owasp.org/Threat_Modeling_Process
-- **Red/Blue team definitions**: NIST - https://csrc.nist.gov/glossary/term/red_team
-- **GenAI Red Teaming Guide**: OWASP - https://genai.owasp.org/resource/genai-red-teaming-guide/
-- **Security Champions Guide**: OWASP - https://owasp.org/www-project-security-champions-guide/
-- **Microsoft AI Red Team**: https://learn.microsoft.com/en-us/security/ai-red-team/
-- **AWS HealthLake - Data Protection**: https://docs.aws.amazon.com/healthlake/latest/devguide/data-protection.html
-- **NIST SP 800-66 Rev. 2** (implementing the HIPAA Security Rule, 2024) - https://csrc.nist.gov/pubs/sp/800/66/r2/final
-- **gitleaks**: https://github.com/gitleaks/gitleaks · **TruffleHog**: https://github.com/trufflesecurity/trufflehog
+| Source | What it found | Kind and limits |
+|---|---|---|
+| [Sankaranarayanan 2026](https://doi.org/10.48550/arXiv.2602.20206) | 78 novices. After building an app, they repaired it without AI: 69% succeeded after coding by hand, 23% after unrestricted AI, 62% after AI with a required explanation. | Controlled study, preprint. Novices, one session. It cannot fully separate explaining from being slowed down. |
+| [Shen and Tamkin 2026](https://doi.org/10.48550/arXiv.2601.20245) | 52 people learning a library. The AI group scored 4.15 points lower on a 27-point quiz, with no significant difference in time. | Randomized study, preprint, by Anthropic-affiliated authors. One hour, chat tool only. |
+| [Qiao et al. 2025](https://doi.org/10.48550/arXiv.2511.02922) | 15 graduate students. Half the time and more tests passed with Copilot. No significant difference in comprehension. | Small study, preprint. Everyone did the no-AI task first. |
 
-## ML reproducibility (for ML projects)
-- **The ML Test Score** (Breck et al., Google) - https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
-- **Model Cards** (Mitchell et al.) - https://arxiv.org/abs/1810.03993
-- **Datasheets for Datasets** (Gebru et al.) - https://arxiv.org/abs/1803.09010
-- **FDA/MHRA - Good Machine Learning Practice (GMLP)**: https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles
+### Review and security
 
-> **Verify-before-publish note:** a few canonical sources block automated fetching and were not content-verified (HHS HIPAA Security Rule hub, IEC 62304/ISO, and the FAIR4RS/Nature article). Click them manually before citing on a public slide.
+| Source | What it found | Kind and limits |
+|---|---|---|
+| [Kaufman et al. 2026](https://doi.org/10.48550/arXiv.2607.08885) | 86 programmers judged AI-written assertions: 73.9% of correct ones recognized, 49.0% of incorrect ones caught, equal confidence. | Controlled study, preprint. Short functions, older model. |
+| [Khalid et al. 2026](https://doi.org/10.48550/arXiv.2609.21020) | 100 participants chose among AI suggestions for C tasks. 88 of 400 submissions were fully secure. More editing went with fewer vulnerabilities. | Observational lab study, preprint. Small C tasks. |
+| [Perry et al. 2023](https://doi.org/10.1145/3576915.3623157) | 47 participants. The AI group wrote less secure code on most tasks and was more likely to believe it was secure. | Controlled study, peer reviewed. Mostly students, a 2022 model. |
+| [Veracode 2026](https://www.veracode.com/blog/2026-security-year-in-review/) | More than 100 models. The average security pass rate rose from 56% (July) to 62% (October). | Benchmark by a company that sells security tools. |
+| [Sabra et al. 2025](https://doi.org/10.48550/arXiv.2508.14727) | 5 models, 4,442 Java tasks. Passing more tests did not mean better quality or security. | Benchmark, preprint. |
+| [Spracklen et al. 2025](https://doi.org/10.48550/arXiv.2406.10279) | 19.7% of 2.23 million recommended packages did not exist (5.2% for commercial models, 21.7% for open ones). 43% of the invented names came back in all ten repeats. | Benchmark. Models from 2024 and earlier. |
+| [Duma et al. 2026](https://doi.org/10.48550/arXiv.2605.02273) | 33,596 AI-written pull requests. 61% had no recorded review. Within the same repositories, humans took part in about 30% of reviews for both AI and human work. | Dataset study, preprint. Silent approvals are not visible. |
+| [Sadowski et al. 2018](https://doi.org/10.1145/3183519.3183525) | Code review at Google: median change of 24 lines, median of one reviewer, under 4 hours in total. | Case study, peer reviewed. One company. |
+| [SmartBear and Cisco](https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) | Source of the "200 to 400 lines, about an hour" advice. | Vendor study from 2006. A [2026 dataset study](https://doi.org/10.48550/arXiv.2609.22610) agrees that attention per file falls as changes grow, but finds that small changes are not automatically safer. |
+
+### Working with agents
+
+| Source | What it found | Kind and limits |
+|---|---|---|
+| [Gloaguen et al. 2026](https://doi.org/10.48550/arXiv.2602.11988) | Instruction files written by a model lowered success by 0.5 to 2% and raised cost by 20 to 23%. Files written by developers helped by about 4%. | Benchmark, preprint. |
+| [Chroma 2025](https://www.trychroma.com/research/context-rot) | 18 models became less reliable as their input grew. | Vendor report. No fixed safe limit was found. |
+| [METR, February 2026](https://metr.org/blog/2026-02-24-uplift-update/) | Follow-up to a 2025 trial that measured a 19% slowdown. New estimates lean toward a speedup (18% and 4%), but both intervals include zero. | METR itself calls the new data unreliable, because many developers would no longer work without AI. |
+
+---
+
+## Practice guides
+
+**Agents**
+- Anthropic, Claude Code best practices: https://code.claude.com/docs/en/best-practices
+- OpenAI, Codex best practices: https://learn.chatgpt.com/guides/best-practices
+- OpenSSF, Security-Focused Guide for AI Code Assistant Instructions: https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions
+- GitHub, Review AI-generated code: https://docs.github.com/en/copilot/tutorials/review-ai-generated-code
+- Addy Osmani, Comprehension Debt: https://addyosmani.com/blog/comprehension-debt/
+
+**Research software**
+- Bridgeford et al. 2026, Twelve quick tips for AI-assisted coding in science: https://doi.org/10.1371/journal.pcbi.1014428
+- King et al. 2026, Ten simple rules for generative AI in environmental science code: https://doi.org/10.1371/journal.pcbi.1014627
+- Weeks 2026, Scientific Agentic Engineering: https://vweeks.github.io/scientific-agentic-engineering/
+- ADSA and US-RSE, Position Statement on Generative AI in the RSE Workplace: https://github.com/Academic-Data-Science-Alliance/rse-ai-position-statement/blob/main/RSE-AI-Final_Statement.md
+- Barker et al. 2022, FAIR Principles for research software: https://doi.org/10.1038/s41597-022-01710-x
+- Wilson et al. 2017, Good enough practices in scientific computing: https://doi.org/10.1371/journal.pcbi.1005510
+- The Turing Way: https://book.the-turing-way.org/reproducible-research/reviewing
+- Journal of Open Source Software, AI usage policy: https://joss.readthedocs.io/en/latest/policies.html
+
+**Code review**
+- Google Engineering Practices: https://google.github.io/eng-practices/review/
+- Conventional Comments: https://conventionalcomments.org/
+- GitHub Skills, Review pull requests: https://github.com/skills/review-pull-requests
+
+**Security and health data**
+- OWASP Top 10 for LLM Applications 2026: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+- OWASP Top 10 for Agentic Applications 2026: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+- Microsoft, STRIDE: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
+- HHS, De-identification methods: https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html
+- HHS, Breach Notification Rule: https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html
+- NIST SP 800-66 Rev. 2, HIPAA Security Rule: https://csrc.nist.gov/pubs/sp/800/66/r2/final
+- NIH, Protecting human genomic data and generative AI: https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-081.html
+
+**Machine-learning reproducibility**
+- Mitchell et al. 2019, Model Cards: https://arxiv.org/abs/1810.03993
+- Gebru et al. 2021, Datasheets for Datasets: https://arxiv.org/abs/1803.09010
+
+---
+
+Back to the [README](../README.md) · [Protocol](../PROTOCOL.md)

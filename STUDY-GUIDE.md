@@ -1,60 +1,38 @@
-# Study Guide - How to Learn This Whole Guide
+# Study Guide: The Two-Hour Path
 
-A suggested path through everything in this repository, in order, for someone starting from zero. Follow it to **learn code review yourself**, or to **prepare to teach it** (e.g., the [ACER slide deck](slides/code-review-protocol.md)) - teaching it back is the strongest way to lock it in.
+Read in this order. Times are estimates at a normal reading pace, plus the time to do the exercises properly. You can stop after any block and still have something useful.
 
-> Total time if you do every exercise: roughly **12–15 hours**, comfortably spread over two weeks. You can go faster by skimming parts you already know.
+| Block | What to do | Time |
+|---|---|---|
+| **1. The idea** | [README](README.md), then [PROTOCOL](PROTOCOL.md) | 12 min |
+| **2. Mechanics** *(skip if you use pull requests)* | [Level 0](tutorial/level-0-mechanics.md) | 5 min |
+| **3. Feedback** | [Level 1](tutorial/level-1-feedback.md) and its [exercise](exercises/level-1-feedback/TASK.md) | 14 min |
+| **4. Systematic review** | [Level 2](tutorial/level-2-systematic.md) and its [exercise](exercises/level-2-review/TASK.md) | 24 min |
+| **5. AI code and attackers** | [Level 3](tutorial/level-3-expert-and-ai.md), then the [silent-error](exercises/level-3-silent-error/TASK.md) and [patient-data](exercises/level-3-ai-phi/TASK.md) exercises | 35 min |
+| **6. Going deeper** | The [docs](docs/), in this order: [working with agents](docs/07-developing-with-ai.md), [research code](docs/05-research-code.md), [reviewing AI code](docs/02-reviewing-ai-code.md), [adversarial review](docs/03-adversarial-review.md), [solo and team](docs/01-solo-vs-team.md), [hosting and structure](docs/06-hosting-and-structure.md) | 25 min |
 
----
+**Total: just under two hours.** Setting up the templates in your own repository takes about 30 minutes more, and is the step that makes the rest stick.
 
-## The path, in phases
-
-### Phase 0 - Orientation *(30 min)*
-Read [README.md](README.md), then just the **"layers at a glance"** diagram and the **golden rule** in [PROTOCOL.md](PROTOCOL.md).
-- **Goal:** say the six layers from memory, and explain *why* cheap/automatic checks come before scarce/human judgement.
-
-### Phase 1 - The standard *(2–3 hrs) · the core of the whole guide*
-Read [PROTOCOL.md](PROTOCOL.md) slowly, layer by layer, with [GLOSSARY.md](GLOSSARY.md) open beside it. After each layer, write your own one-sentence summary in your notes.
-- **Goal:** explain every layer, the solo-mode variant of each, and the adoption ladder, in your own words.
-
-### Phase 2 - Mechanics *(Level 0, ~2 hrs)*
-[tutorial/level-0-mechanics.md](tutorial/level-0-mechanics.md). If git, branches, and PRs are already second nature, skim - but do read the new companion, [Where your code lives, and how it's organized](docs/06-hosting-and-structure.md), which covers hosting a repo and project structure.
-- **Goal:** create a repo, set up branch protection, open a PR, and leave a review.
-
-### Phase 3 - Giving & receiving feedback *(Level 1 + exercise, ~2 hrs)*
-[tutorial/level-1-feedback.md](tutorial/level-1-feedback.md), then do [exercises/level-1-feedback/](exercises/level-1-feedback/) **before** reading its answer key.
-- **Goal:** fluently write [Conventional Comments](https://conventionalcomments.org/) (`praise:`, `suggestion:`, `issue: (blocking)`, …) and take feedback without ego.
-
-### Phase 4 - Systematic review & automation *(Level 2 + exercise, ~3 hrs) · linting / hooks / CI live here*
-[tutorial/level-2-systematic.md](tutorial/level-2-systematic.md). Actually set up [`.pre-commit-config.yaml`](templates/.pre-commit-config.yaml) and a [CI workflow](templates/github-actions-ci.yml) on a throwaway repo. Then review the deliberately-imperfect project in [exercises/level-2-review/](exercises/level-2-review/) and compare to its answer key.
-- **Goal:** run a review in priority order (correctness → tests → readability → style *last*), and have machines do the mechanical checks for you.
-
-### Phase 5 - Expert: AI code & adversarial review *(Level 3 + exercise, ~3 hrs)*
-[tutorial/level-3-expert-and-ai.md](tutorial/level-3-expert-and-ai.md), plus [docs/02-reviewing-ai-code.md](docs/02-reviewing-ai-code.md) and [docs/03-adversarial-review.md](docs/03-adversarial-review.md). Do the [exercises/level-3-ai-phi/](exercises/level-3-ai-phi/) exercise (STRIDE-lite on an AI-generated PHI pull request).
-- **Goal:** review AI-generated code critically, and run a STRIDE-lite adversarial/PHI pass.
-
-### Phase 6 - Depth & evidence *(docs, as needed)*
-[docs/01-solo-vs-team.md](docs/01-solo-vs-team.md) (team vs. solo in depth), [docs/05-measuring-review-health.md](docs/05-measuring-review-health.md), and [docs/04-references.md](docs/04-references.md) for the research to cite.
-
-### Phase 7 - Teach it back
-Rehearse the [slide deck](slides/code-review-protocol.md). If you can present it and field questions, you have mastered it.
+**Only 30 minutes?** Do block 1, then the [silent-error exercise](exercises/level-3-silent-error/TASK.md).
 
 ---
 
-## The key points to master
+## Check yourself
 
-Whatever your goal, be able to explain these cold:
-- **The six layers**, and *why* they are ordered cheap/automatic → scarce/human ([defense in depth](GLOSSARY.md#security-terms)).
-- **Review priority order:** correctness & design → tests → readability → style *last* (and style is automated, so you shouldn't be commenting on it at all).
-- **The golden rule:** approve once the change *improves code health* - not once it is perfect.
-- **Conventional Comments** and blocking vs. non-blocking.
-- **The ~400-line rule** and why small PRs are the highest-leverage habit.
-- **Reviewing AI code:** the ["70% problem"](GLOSSARY.md#ai-coding-terms), require proof it ran, human accountability for every line.
-- **Calibrating to [blast radius](GLOSSARY.md#review-culture--process-terms)** - except that PHI/auth/data-access is always high-risk.
+Answer out loud, without looking. If you cannot answer one, the link takes you back to it.
 
-## If you are preparing to teach it (the ACER talk)
-
-The deck already exists: [slides/code-review-protocol.md](slides/code-review-protocol.md) (source) and `slides/Code_Review_Guide.pptx`. Rehearse it against Phases 1, 4, and 5 above, which supply the depth behind each slide. Expect audience questions on: "isn't this too heavy for a small team?" (→ adoption ladder, solo mode), "can't AI just review it?" (→ AI bots are a first pass, not a verdict; human accountability), and "what about our patient data?" (→ Layer 5, no PHI in Git ever).
+1. Why is a green CI check not proof that code is correct? ([Level 2](tutorial/level-2-systematic.md))
+2. What makes a test an *independent* check, and why does a test written by the same AI that wrote the code often fail to be one? ([Research code](docs/05-research-code.md))
+3. What are the three questions of the explain-it test? ([Protocol, Layer 2](PROTOCOL.md#layer-2---author-self-review))
+4. When may a reviewer approve code that is not perfect? ([The golden rule](PROTOCOL.md#the-golden-rule))
+5. What are the six STRIDE letters, and what question does each one ask? ([Adversarial review](docs/03-adversarial-review.md))
+6. Your agent can read your home folder. Name two things that could go wrong. ([Working with AI agents](docs/07-developing-with-ai.md#keep-the-agent-in-a-box))
+7. You work alone. Who is your reviewer? ([Solo and team](docs/01-solo-vs-team.md))
 
 ---
 
-*Part of the [Understand First guide](README.md). The canonical standard is [PROTOCOL.md](PROTOCOL.md).*
+## Put it to work this week
+
+- **Today:** open your next change as a pull request, even if only you will read it.
+- **This week:** copy [`.pre-commit-config.yaml`](templates/.pre-commit-config.yaml) and the [CI workflow](templates/github-actions-ci.yml) into one real project.
+- **This month:** add the [pull request template](templates/pull_request_template.md) and a short [agent instructions file](templates/AGENTS.md.example), and write one test whose expected value you worked out by hand.

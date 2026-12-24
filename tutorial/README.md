@@ -1,31 +1,12 @@
-# Code Review Tutorial: Zero to Expert
+# Tutorial
 
-A hands-on path for any developer. It assumes **you know nothing** about code review - or even about pull requests - and takes you to confidently reviewing AI-generated, patient-data code.
+Four short levels. Each one takes 5 to 10 minutes to read, and Levels 1 to 3 have an [exercise](../exercises/). Unknown word? See the [Glossary](../GLOSSARY.md).
 
-Work through the levels in order. Each one is practical: you *do* something, not just read.
+| Level | You will be able to | Start here if |
+|---|---|---|
+| [0. Mechanics](level-0-mechanics.md) | Open a pull request and review one | You have not used pull requests |
+| [1. Feedback](level-1-feedback.md) | Write comments that are clear and kind, and take them well | You use Git, but reviewing feels awkward |
+| [2. Systematic review](level-2-systematic.md) | Automate the boring checks and find what they miss | You review by scrolling |
+| [3. AI code and attackers](level-3-expert-and-ai.md) | Review AI-written research code, and do a security pass | You use AI, or you handle sensitive data |
 
-> **Stuck on a word?** Everything is defined in plain language in the [Glossary](../GLOSSARY.md).
-
----
-
-## The path
-
-| Level | Title | You will be able to... | Time |
-|---|---|---|---|
-| **[0](level-0-mechanics.md)** | **Mechanics & vocabulary** | Understand Git, branches, diffs, and pull requests. Open a PR and leave a review. | ~2 hrs |
-| **[1](level-1-feedback.md)** | **Giving & receiving feedback** | Write clear, kind, useful review comments - and take them well. | ~1 hr |
-| **[2](level-2-systematic.md)** | **Systematic review & automation** | Run a full review in priority order. Set up hooks + CI so machines do the boring checks. | ~3 hrs |
-| **[3](level-3-expert-and-ai.md)** | **Expert: AI code & adversarial review** | Review AI-generated code, do a security/PHI attacker pass, and mentor others. | ~3 hrs |
-
-By the end you can carry out every layer of the [Code Review Protocol](../PROTOCOL.md).
-
----
-
-## How to use this
-
-- **If you have never used GitHub:** start at Level 0 and do the hands-on exercises for real.
-- **If you already open PRs but want to review well:** skim Level 0, start at Level 1.
-- **If you review but handle AI code or PHI:** jump to Levels 2-3.
-- **Solo developer?** Every level has a "Solo" note - your reviewer is a mix of automation and disciplined self-review.
-
-Nothing here is theoretical. Do the exercises on a real (or throwaway) repository and you will learn far faster than by reading alone - *you learn review by doing review.*
+You learn review by reviewing. Do the exercises before you open the answer keys. The full schedule is in the [Study guide](../STUDY-GUIDE.md).
