@@ -17,7 +17,7 @@ You can read everything and do the exercises in **about two hours**. No backgrou
 | **Wrong answers often look fine.** When AI agents wrote clinical R analyses, they fixed nearly all crashes, but 13 to 25% of attempts still ran cleanly and gave the wrong result. | [Piao et al. 2026](https://doi.org/10.48550/arXiv.2612.02482) |
 | **Researchers rarely check with tests.** Of 506 accounts of AI-assisted research coding, 53% mention running the code, 3% mention tests, and 2% mention a colleague's review. | [O'Brien et al. 2026](https://doi.org/10.48550/arXiv.2609.22049) |
 | **Working code is not understood code.** Novices with unrestricted AI built more, but only 23% could later repair their own program. With an "explain it first" step, 62% could. | [Sankaranarayanan 2026](https://doi.org/10.48550/arXiv.2602.20206) |
-| **Security has not kept up.** In a vendor benchmark of more than 100 models, about 38% of generated samples still contained a known vulnerability in late 2026. | [Veracode 2026](https://www.veracode.com/blog/2026-security-year-in-review/) |
+| **Security has not kept up.** In a vendor's October 2026 benchmark of 18 models, about 38% of coding tasks still produced a known type of vulnerability. | [Veracode 2026](https://www.veracode.com/blog/fall-2026-genai-code-security/) |
 | **Confidence is a poor guide.** Programmers caught only 49% of incorrect AI-written assertions, and felt just as sure when they were wrong. | [Kaufman et al. 2026](https://doi.org/10.48550/arXiv.2607.08885) |
 
 Each study has limits. They are listed, with the rest of the sources, in [Evidence and references](docs/04-references.md).
