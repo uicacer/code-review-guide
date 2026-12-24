@@ -61,7 +61,7 @@ Layers 0 to 4 apply to every change. Layer 5 applies when a change touches sensi
 - **[templates/](templates/)**: files to copy into your own project.
 - **[GLOSSARY.md](GLOSSARY.md)**: plain-language definitions. Look things up; do not read it end to end.
 
-This guide covers review and AI-assisted development. For the wider foundations (environments, containers, data management, licensing), see the companion workshop material: https://github.com/uicacer/Best_Practices_In_Research_Software_Development
+This guide covers review and AI-assisted development. For the wider foundations (version control, environments, data management, licensing), see The Turing Way: https://book.the-turing-way.org/reproducible-research/reproducible-research
 
 ---
 
