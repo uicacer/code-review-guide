@@ -32,7 +32,7 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **README (`README.md`)**: The front-page document of a repo: what the project is, how to install and run it, and how to run its tests. GitHub displays it automatically on the repo's home page. *The first thing a reviewer or newcomer reads.*
 
-**LICENSE**: A file stating the legal terms under which others may use the code. *Without one, reuse is legally murky — often even within your own institution.*
+**LICENSE**: A file stating the legal terms under which others may use the code. *Without one, reuse is legally murky - often even within your own institution.*
 
 **`.gitignore`**: A file listing paths Git should never track (e.g., `__pycache__/`, `.venv/`, `.env`, large data files). *Your first line of defense against committing secrets, data, or junk into history.*
 
@@ -42,8 +42,8 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Merge**: Accepting a PR's changes into the `main` branch. GitHub's green merge button offers three strategies for *how* the branch's commits are written into `main`:
 - **Create a merge commit**: keeps every commit from the branch and adds one extra "merge commit" tying it back into `main`. Full detail, but a noisy history.
-- **Squash merge** (our default): combines all the PR's commits into **one tidy commit** on `main` — one logical change, one history entry, trivial to revert.
-- **Rebase and merge**: replays the branch's commits onto `main` one by one with no merge commit — a flat, linear history that keeps each commit separate.
+- **Squash merge** (our default): combines all the PR's commits into **one tidy commit** on `main` - one logical change, one history entry, trivial to revert.
+- **Rebase and merge**: replays the branch's commits onto `main` one by one with no merge commit - a flat, linear history that keeps each commit separate.
 
 *The protocol prescribes squash merge: it keeps history readable and makes [rollback](#review-culture--process-terms) a single-commit revert.*
 
@@ -55,17 +55,17 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 ## Project setup & structure
 
-**Project layout**: The agreed arrangement of files and folders in a repo — typically separating source code, tests, docs, and config into predictable places. *Predictable layout lets a reviewer guess where things live and spot what is missing (e.g., new code with no new test).*
+**Project layout**: The agreed arrangement of files and folders in a repo - typically separating source code, tests, docs, and config into predictable places. *Predictable layout lets a reviewer guess where things live and spot what is missing (e.g., new code with no new test).*
 
 **`src` layout**: A common project layout (recommended by the Python Packaging Authority) where the importable code lives under a `src/` directory. *It stops tests from accidentally importing the local copy instead of the installed package, so you test what you actually ship.*
 
 **Dependency manifest**: The file that lists the outside libraries a project needs, so anyone can install the same set. Python: `pyproject.toml` (or older `requirements.txt`); JavaScript: `package.json`; R: `DESCRIPTION`. *Also where tool config (linter, formatter, test runner) usually lives, so laptop and CI behave identically.*
 
-**Lockfile**: A machine-generated file that pins the *exact* versions of every dependency (e.g., `poetry.lock`, `package-lock.json`). *Guarantees everyone — and CI — installs byte-for-byte the same libraries, a key part of [reproducibility](#machine-learning--reproducibility-terms).*
+**Lockfile**: A machine-generated file that pins the *exact* versions of every dependency (e.g., `poetry.lock`, `package-lock.json`). *Guarantees everyone - and CI - installs byte-for-byte the same libraries, a key part of [reproducibility](#machine-learning--reproducibility-terms).*
 
-**Virtual environment**: An isolated, per-project folder of installed dependencies (e.g., Python's `.venv/`) so projects do not interfere with each other. *Always `.gitignore` it — it is rebuilt from the manifest, never committed.*
+**Virtual environment**: An isolated, per-project folder of installed dependencies (e.g., Python's `.venv/`) so projects do not interfere with each other. *Always `.gitignore` it - it is rebuilt from the manifest, never committed.*
 
-**Monorepo**: A single repository that holds several related projects or packages together, with shared tooling. *A deliberate, advanced choice with its own tooling — not a default. The usual starting point is one repo per logical project.*
+**Monorepo**: A single repository that holds several related projects or packages together, with shared tooling. *A deliberate, advanced choice with its own tooling - not a default. The usual starting point is one repo per logical project.*
 
 ---
 
@@ -87,11 +87,11 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **TDD (Test-Driven Development)**: Writing the test *first*, then the code to make it pass.
 
-**Test oracle**: The independent source of truth that tells you whether output is *correct* (not merely that the code ran) — a hand-computed example, a reference implementation, or a known invariant. *With AI code the danger is letting the AI both write the code and define "correct"; an independent oracle breaks that circle.*
+**Test oracle**: The independent source of truth that tells you whether output is *correct* (not merely that the code ran) - a hand-computed example, a reference implementation, or a known invariant. *With AI code the danger is letting the AI both write the code and define "correct"; an independent oracle breaks that circle.*
 
 **Property-based testing**: Instead of checking fixed examples, you assert a *property* that must always hold (e.g., "the output is always sorted", "no patient ID ever appears in a log") and a tool generates many random inputs to try to break it. *Catches edge cases humans forget to write.*
 
-**Differential testing**: Running two independent implementations of the same thing on the same inputs and comparing — if they disagree, at least one is wrong. *A cheap oracle when you have a trusted reference.*
+**Differential testing**: Running two independent implementations of the same thing on the same inputs and comparing - if they disagree, at least one is wrong. *A cheap oracle when you have a trusted reference.*
 
 **Git hook**: A script that Git runs automatically at a certain moment - for example, right before you commit. *It lets you block a commit that fails checks.*
 
@@ -153,7 +153,7 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Threat modeling**: A structured way to list the threats to a system *before* they happen, by looking at it from an attacker's point of view, then deciding how to defend against each.
 
-**STRIDE**: A widely adopted threat-modeling checklist — created by Microsoft and referenced by NIST and OWASP — that breaks threats into six categories so non-experts can threat-model systematically. It is a solid foundation for general software security but does not cover ML/AI-specific threats (model poisoning, membership inference, adversarial inputs); for projects with ML components, pair it with the [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/). The letters stand for:
+**STRIDE**: A widely adopted threat-modeling checklist - created by Microsoft and referenced by NIST and OWASP - that breaks threats into six categories so non-experts can threat-model systematically. It is a solid foundation for general software security but does not cover ML/AI-specific threats (model poisoning, membership inference, adversarial inputs); for projects with ML components, pair it with the [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/). The letters stand for:
 - **S**poofing - pretending to be someone/something else.
 - **T**ampering - changing data you should not.
 - **R**epudiation - doing something and denying it, because nothing was logged.
@@ -209,9 +209,9 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Model poisoning**: An attack where an adversary corrupts the training data so the model learns incorrect or biased behavior. *A real risk for any clinical ML model trained on data that passes through external systems.*
 
-**Membership inference**: An attack where someone queries a trained model to determine whether a specific individual was in the training set — effectively recovering private information from the model itself. *For a clinical model trained on patient data, this is a direct PHI disclosure risk.*
+**Membership inference**: An attack where someone queries a trained model to determine whether a specific individual was in the training set - effectively recovering private information from the model itself. *For a clinical model trained on patient data, this is a direct PHI disclosure risk.*
 
-**Adversarial inputs**: Inputs crafted specifically to cause a model to behave incorrectly — for example, a medical image modified pixel-by-pixel to fool a classifier into a wrong diagnosis. *Reviewers check that ML inference endpoints validate and sanitize inputs.*
+**Adversarial inputs**: Inputs crafted specifically to cause a model to behave incorrectly - for example, a medical image modified pixel-by-pixel to fool a classifier into a wrong diagnosis. *Reviewers check that ML inference endpoints validate and sanitize inputs.*
 
 **Drift**: When real-world data gradually changes so a model's accuracy degrades over time. *Needs monitoring after deployment.*
 
@@ -231,13 +231,13 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Technical debt**: Shortcuts in code that save time now but cost more later. Review helps keep it in check.
 
-**Comprehension debt** (term used by Jason Gorman and Addy Osmani, 2025–26): The gap between what a system *does* and what any human actually *understands* about it. *AI-generated code accrues it fast and silently — each piece looks clean — and unpaid it destroys the bus factor, makes review theatre, and turns a latent bug into one nobody can foresee. Comprehension is treated as a safety property, not a nicety.*
+**Comprehension debt** (term used by Jason Gorman and Addy Osmani, 2025–26): The gap between what a system *does* and what any human actually *understands* about it. *AI-generated code accrues it fast and silently - each piece looks clean - and unpaid it destroys the bus factor, makes review theatre, and turns a latent bug into one nobody can foresee. Comprehension is treated as a safety property, not a nicety.*
 
 **Blast radius**: how much could break if a change is wrong. Used to decide how deep a review must be: a small blast radius allows a lighter review, a large one requires a full line-by-line review.
 
-**Rubber-stamping**: Approving a pull request without actually reviewing it — clicking approve to clear the queue rather than to signal genuine confidence in the change. *A key review health anti-pattern; a high share of approvals within one hour of opening is its timing signature.*
+**Rubber-stamping**: Approving a pull request without actually reviewing it - clicking approve to clear the queue rather than to signal genuine confidence in the change. *A key review health anti-pattern; a high share of approvals within one hour of opening is its timing signature.*
 
-**Rollback plan**: A written description, in the pull request, of how to undo the change if something breaks after merging. For a simple change it may be one sentence ("revert this commit and redeploy"). For a database migration or infrastructure change it matters more — there may be no simple undo, so the plan must be explicit before merge. *Authors write it; reviewers check it is realistic.*
+**Rollback plan**: A written description, in the pull request, of how to undo the change if something breaks after merging. For a simple change it may be one sentence ("revert this commit and redeploy"). For a database migration or infrastructure change it matters more - there may be no simple undo, so the plan must be explicit before merge. *Authors write it; reviewers check it is realistic.*
 
 **Vanity metric**: a number that is easy to measure and looks like quality but does not guarantee it, such as code-coverage percentage or linter-violation counts.
 
@@ -283,14 +283,14 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Coherence problem**: AI-generated code that is correct locally but does not fit together globally: overlapping solutions, abstractions that do not compose, and drifting names. Because each piece looks clean, the drift is easy to miss.
 
-**Context engineering**: Deliberately curating what goes into an AI's context window — the relevant files, examples, and constraints — treating it as a finite "attention budget" rather than stuffing in everything. *More context is not better; the smallest set of high-signal information gives the best output.*
+**Context engineering**: Deliberately curating what goes into an AI's context window - the relevant files, examples, and constraints - treating it as a finite "attention budget" rather than stuffing in everything. *More context is not better; the smallest set of high-signal information gives the best output.*
 
 **Teach-back**: Asking the AI to explain its plan (or existing code) in plain terms, and then restating it yourself, as a check on real understanding *before* trusting or writing code. *Borrowed from patient education; the act of restating in your own words is the test of comprehension.* Related: [rubber-duck debugging](#ai-coding-terms).
 
-**Rubber-duck debugging**: Explaining your code or problem line by line to an inanimate object (classically, a rubber duck) to surface your own misunderstanding. *An AI is a duck that talks back — use it to build understanding, not bypass it.*
+**Rubber-duck debugging**: Explaining your code or problem line by line to an inanimate object (classically, a rubber duck) to surface your own misunderstanding. *An AI is a duck that talks back - use it to build understanding, not bypass it.*
 
-**Spec-driven development (SDD)**: An AI-coding workflow where you first write a specification (what to build and why), turn it into a plan and tasks, and only then generate code — reviewing the spec and plan as first-class artifacts. Tooling: GitHub's spec-kit, AWS Kiro.
+**Spec-driven development (SDD)**: An AI-coding workflow where you first write a specification (what to build and why), turn it into a plan and tasks, and only then generate code - reviewing the spec and plan as first-class artifacts. Tooling: GitHub's spec-kit, AWS Kiro.
 
 **Excessive agency**: Giving an AI agent more capability, autonomy, or permission than the task needs (e.g., write access when read-only would do), so a mistake or manipulation can do more damage. *A named risk in the [OWASP LLM Top 10](https://genai.owasp.org/llm-top-10/); counter it with progressive, gated autonomy.*
 
-**Improper output handling**: Trusting an AI model's output (including generated code) as safe instead of validating it before it reaches a shell, interpreter, database, or user. *OWASP LLM05 — treat model output as untrusted input, exactly like a user's.*
+**Improper output handling**: Trusting an AI model's output (including generated code) as safe instead of validating it before it reaches a shell, interpreter, database, or user. *OWASP LLM05 - treat model output as untrusted input, exactly like a user's.*

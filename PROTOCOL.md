@@ -22,7 +22,7 @@
                               → MERGE (improves code health)
 ```
 
-**Layers 0-4 are all industry-standard good practice** — keeping changes small and planning before building is as foundational as running a linter. **Layer 5 is what we add** specifically for code that handles **sensitive or patient data**, where a bug is not just wrong but potentially a reportable breach. A **solo mode** (bottom of this page) tells you what changes when you are the only developer.
+**Layers 0-4 are all industry-standard good practice** - keeping changes small and planning before building is as foundational as running a linter. **Layer 5 is what we add** specifically for code that handles **sensitive or patient data**, where a bug is not just wrong but potentially a reportable breach. A **solo mode** (bottom of this page) tells you what changes when you are the only developer.
 
 ---
 
@@ -59,16 +59,16 @@
   - [**SAST**](GLOSSARY.md#security-terms) (scans source code for security holes) and [**dependency scanning**](GLOSSARY.md#security-terms) (checks your libraries for known vulnerabilities),
   - secret scanning again, on the whole history.
 - A red (failing) CI check means **no human review yet**: fix CI first.
-- **AI PR-review bot** (e.g., GitHub Copilot review, CodeRabbit): runs automatically on every PR and posts inline comments as a first-pass commenter. Unlike the deterministic checks above, it makes probabilistic judgment calls — treat its output as suggestions, not verdicts, and verify before applying. Clears 70-80% of low-hanging-fruit nits so the human reviewer focuses on what matters. **Strongly recommended for solo developers**, who have no human peer reviewer and need every automated substitute they can get. Optional for teams with a dedicated human reviewer.
+- **AI PR-review bot** (e.g., GitHub Copilot review, CodeRabbit): runs automatically on every PR and posts inline comments as a first-pass commenter. Unlike the deterministic checks above, it makes probabilistic judgment calls - treat its output as suggestions, not verdicts, and verify before applying. Clears 70-80% of low-hanging-fruit nits so the human reviewer focuses on what matters. **Strongly recommended for solo developers**, who have no human peer reviewer and need every automated substitute they can get. Optional for teams with a dedicated human reviewer.
 
-> ### ⚠ PHI CAVEAT — READ BEFORE ENABLING ANY AI REVIEW BOT
+> ### ⚠ PHI CAVEAT - READ BEFORE ENABLING ANY AI REVIEW BOT
 >
-> **These tools send your entire diff to their servers.** Your codebase may contain PHI accidentally — test fixtures with real patient records, hardcoded MRNs, sample values in comments, or config files with credentials. Any of that goes to a third-party server. This is not a hypothetical: it is the most common source of inadvertent PHI disclosure in software teams using AI tooling.
+> **These tools send your entire diff to their servers.** Your codebase may contain PHI accidentally - test fixtures with real patient records, hardcoded MRNs, sample values in comments, or config files with credentials. Any of that goes to a third-party server. This is not a hypothetical: it is the most common source of inadvertent PHI disclosure in software teams using AI tooling.
 >
-> **Per-tool status (verified October 2026 — re-check before adoption as policies change):**
-> - **[CodeRabbit](https://coderabbit.ai/privacy)** — most transparent: explicitly states no training on your code (except open-source repos), SOC 2 Type II certified, HIPAA mentioned in privacy policy. Contact them for a BAA before using with any PHI repository.
-> - **[GitHub Copilot](https://github.com/features/copilot)** — Business/Enterprise plans do not train on your code; Individual plan may. HIPAA BAA not in public documentation — **contact GitHub/Microsoft sales before using with PHI repos**.
-> - **[Graphite](https://graphite.com/privacy)** — does not mention HIPAA, training practices, or data isolation anywhere in public documentation. **Do not use with PHI repositories until their security team confirms compliance in writing.**
+> **Per-tool status (verified October 2026 - re-check before adoption as policies change):**
+> - **[CodeRabbit](https://coderabbit.ai/privacy)** - most transparent: explicitly states no training on your code (except open-source repos), SOC 2 Type II certified, HIPAA mentioned in privacy policy. Contact them for a BAA before using with any PHI repository.
+> - **[GitHub Copilot](https://github.com/features/copilot)** - Business/Enterprise plans do not train on your code; Individual plan may. HIPAA BAA not in public documentation - **contact GitHub/Microsoft sales before using with PHI repos**.
+> - **[Graphite](https://graphite.com/privacy)** - does not mention HIPAA, training practices, or data isolation anywhere in public documentation. **Do not use with PHI repositories until their security team confirms compliance in writing.**
 >
 > Full comparison table with source links: [Reviewing AI code](docs/02-reviewing-ai-code.md#ai-reviewer-tools---what-they-are-and-do-we-need-them).
 
@@ -102,7 +102,7 @@ This layer adds the **attacker's point of view** on top of normal review:
 - **PHI questions:** Is any patient data exposed in logs, errors, URLs, or test data? Is access [least-privilege](GLOSSARY.md#security-terms)? Is data encrypted [at rest and in transit](GLOSSARY.md#security-terms)? Are [audit logs](GLOSSARY.md#security-terms) on?
 - **Defender follow-up (the "blue team" half):** for each risk found, ask *"would our logs/alerts catch it if it happened?"* If not, write it down as a detection gap.
 - Use the [security & PHI checklist](templates/review-checklist.md).
-- **If the change touches ML/AI components** (training, inference, data pipelines feeding a model), STRIDE-lite is not enough on its own — run the [AI/ML angle](docs/03-adversarial-review.md#the-aiml-angle-relevant-to-ml-projects) from docs/03 alongside it. STRIDE was designed for general software and does not cover ML-specific threats: **model poisoning** (adversarially corrupting training data to skew outputs), **membership inference** (querying a trained model to recover whether a specific patient was in the training set — a direct PHI risk), and **adversarial inputs** (crafted inputs that cause the model to behave incorrectly). These are not hypothetical for clinical ML systems; they require an explicit additional pass.
+- **If the change touches ML/AI components** (training, inference, data pipelines feeding a model), STRIDE-lite is not enough on its own - run the [AI/ML angle](docs/03-adversarial-review.md#the-aiml-angle-relevant-to-ml-projects) from docs/03 alongside it. STRIDE was designed for general software and does not cover ML-specific threats: **model poisoning** (adversarially corrupting training data to skew outputs), **membership inference** (querying a trained model to recover whether a specific patient was in the training set - a direct PHI risk), and **adversarial inputs** (crafted inputs that cause the model to behave incorrectly). These are not hypothetical for clinical ML systems; they require an explicit additional pass.
 
 > **Why we add this:** a normal review asks if the code is correct. For patient data, a bug is not just wrong - it can be a reportable **HIPAA** breach or a harmful clinical result. The attacker lens catches a different, higher-stakes class of problem. See [why red/blue teaming, right-sized](docs/03-adversarial-review.md).
 

@@ -1,5 +1,5 @@
 # Code Review Guide For ACER
-### Slide outline — mirrors the current Code_Review_Guide.pptx
+### Slide outline - mirrors the current Code_Review_Guide.pptx
 
 > One slide per `---`. Build animations are shown as the final revealed state.
 
@@ -10,7 +10,7 @@
 - Code Review Guide For ACER
 - Anas Nassar, Research Software Engineer
 - nassar@uic.edu
-- https://github.com/uicacer/code-review-guide
+- https://github.com/uicacer/understand-first
 
 ---
 
@@ -118,4 +118,4 @@ Pull request description checklist:
 ## Slide 10: Thank you
 
 - Questions?
-- https://github.com/uicacer/code-review-guide
+- https://github.com/uicacer/understand-first

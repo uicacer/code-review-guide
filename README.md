@@ -1,6 +1,6 @@
-# Code Review: A Practical Guide
+# Understand First
 
-**A practical standard for reviewing code well, and a hands-on guide to learning it from zero to expert.**
+**Best practices for building and reviewing software in the age of AI coding agents, whether you work solo or on a team.**
 
 This repository is two things:
 1. **Our standard**: the [Code Review Protocol](PROTOCOL.md), a concrete layered workflow any project can adopt.
@@ -8,7 +8,7 @@ This repository is two things:
 
 It applies to **any software project**: scripts, libraries, web apps, data pipelines, or AI/ML systems. It pays special attention to two situations: working **solo** (no second reviewer), and handling **sensitive or regulated data**. Clinical and health-data projects get extra care, because a defect there can expose patient information (a HIPAA breach); a FHIR-based patient-data pipeline is one such example.
 
-It is written to be shared freely, as an answer to the question *"what does a good code review process look like?"*
+It is written to be shared freely, as an answer to the question *"what does it look like to build software with AI and still understand, trust, and review it?"*
 
 ---
 
