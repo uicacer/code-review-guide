@@ -1,8 +1,8 @@
-# Level 2 - Systematic Review and Automation
+# Level 2: Systematic Review and Automation
 
 **Goal:** let machines do the boring checks, then find what they miss. Before this: [Level 1](level-1-feedback.md).
 
-## Part A - Your automatic reviewers
+## Part A: Your automatic reviewers
 
 | Tool | What it does | Python example |
 |---|---|---|
@@ -30,25 +30,25 @@ pre-commit run --all-files    # check everything once
 
 The first run will probably change many files. Commit that cleanup by itself. After your first pull request shows a green check, turn on [branch protection](../docs/06-hosting-and-structure.md#protect-main).
 
-## Part B - What a person adds
+## Part B: What a person adds
 
 Go in this order, and stop at the first level that has a serious problem:
 
 1. **Correctness and design.** Is this the right method? Try to break it: empty, zero, negative, missing, duplicated, very large.
 2. **Tests.** Which of those cases are covered? Where did each expected value come from?
 3. **Readability.** Could a new lab member follow it?
-4. **Style.** The formatter's job, not yours.
+4. **Style.** The formatter handles this.
 
-> **Green CI means that the checks you wrote passed. It does not mean that the code is correct.** A test suite that covers only the easy cases is green on broken code.
+> **A green CI check only tells you that the checks you wrote have passed.** If the tests cover only the easy cases, broken code will pass them.
 
-Two habits keep review healthy: answer **within one business day**, and approve when the change **makes the code healthier**, not when it is perfect. If a change is over 400 lines, ask the author to split it.
+Answer **within one business day**, and approve a change when it **improves the code**, even if it is not perfect. If a change is over 400 lines, ask the author to split it.
 
 ## Do it
 
 [Exercise: three bugs behind a green check](../exercises/level-2-review/TASK.md) (15 minutes). Use the [review checklist](../templates/review-checklist.md).
 
-**Solo note:** this level *is* your reviewer. Set it up once, and it protects every later commit. Then read your own diff the next morning, in the order above.
+**Solo note:** when you work alone, these tools are your first reviewer. After you set them up, they check every commit. Then read your own diff the next morning, in the order above.
 
 ---
 
-**Next:** [Level 3 - AI code and attackers](level-3-expert-and-ai.md) · Previous: [Level 1](level-1-feedback.md) · Back to the [Protocol](../PROTOCOL.md)
+**Next:** [Level 3: AI code and attackers](level-3-expert-and-ai.md) | Previous: [Level 1](level-1-feedback.md) | Back to the [Protocol](../PROTOCOL.md)

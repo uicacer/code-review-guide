@@ -1,16 +1,16 @@
-# Adversarial Review, Right-Sized
+# Adversarial Review for Small Teams
 
-This is [Layer 5](../PROTOCOL.md#layer-5---adversarial--phi-pass-sensitive-code-only): a short security pass for changes that touch sensitive data or access. New words are in the [Glossary](../GLOSSARY.md).
+This is [Layer 5](../PROTOCOL.md#layer-5-adversarial--phi-pass-sensitive-code-only): a short security pass for changes that touch sensitive data or access. New words are in the [Glossary](../GLOSSARY.md).
 
-**The short answer:** a small research group does not need a red team. It needs one person, for 15 minutes, asking "how would I abuse this?"
+A small research group does not need a red team. One person who spends 15 minutes looking for ways to abuse the change is enough for most cases.
 
-## The idea in plain words
+## Terms
 
 - **[Red team](../GLOSSARY.md#the-adversarial-redblue-team-terms):** plays the attacker and looks for the hole.
 - **[Blue team](../GLOSSARY.md#the-adversarial-redblue-team-terms):** plays the defender and asks whether anyone would notice.
 - **[Threat modeling](../GLOSSARY.md#the-adversarial-redblue-team-terms):** listing what could go wrong on purpose, before it does.
 
-Builders and attackers notice different things. That is the whole value of switching hats.
+Someone looking for ways to break the code notices different things than someone checking that it works.
 
 ## STRIDE-lite: the six questions
 
@@ -41,7 +41,7 @@ Write findings as [Conventional Comments](https://conventionalcomments.org/), an
 ## When the data is about patients
 
 - **No real PHI in Git, ever:** not in code, tests, notebooks, or screenshots. Deleting the file later does not remove it from history.
-- **If it happens, stop and call your privacy or security office at once.** Under HIPAA, an impermissible disclosure is [presumed to be a breach](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html) unless a formal risk assessment shows a low probability that the data was compromised. That assessment is not yours to make alone.
+- **If it happens, call your privacy or security office at once.** Under HIPAA, an impermissible disclosure is [presumed to be a breach](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html) unless a formal risk assessment shows a low probability that the data was compromised. That assessment is not yours to make alone.
 - **Least privilege.** The ingestion job writes to one table. It does not need the whole account.
 - **Encrypt** at rest and in transit, and keep [audit logs](../GLOSSARY.md#security-terms) that somebody reads.
 - **Test with [synthetic data](../GLOSSARY.md#health-data-terms).** De-identified data still needs approval to use and share.
@@ -49,11 +49,11 @@ Write findings as [Conventional Comments](https://conventionalcomments.org/), an
 
 ## Code written by AI, and systems built on AI
 
-These are two different targets:
+These are two separate things to review:
 
-- **Code that AI wrote.** Attack it like any code, only more so. In a controlled study, people with an AI assistant [wrote less secure code and were more likely to believe that it was secure](https://doi.org/10.1145/3576915.3623157). That study used an early model, but [a vendor benchmark still found vulnerabilities in about 38% of coding tasks](https://www.veracode.com/blog/fall-2026-genai-code-security/) in October 2026.
-- **A system that contains AI,** including your own coding agent. Here the attacker's tool is text: a web page, an issue, or a file with hidden instructions for the agent. See [Keep the agent in a box](07-developing-with-ai.md#keep-the-agent-in-a-box).
+- **Code that AI wrote.** Review it at least as carefully as code written by hand. In a controlled study, people with an AI assistant [wrote less secure code and were more likely to believe that it was secure](https://doi.org/10.1145/3576915.3623157). That study used an early model, but [a vendor benchmark still found vulnerabilities in about 38% of coding tasks](https://www.veracode.com/blog/fall-2026-genai-code-security/) in October 2026.
+- **A system that contains AI,** including your own coding agent. Here the attack can be plain text: a web page, an issue, or a file with hidden instructions for the agent. See [Limit what the agent can reach](07-developing-with-ai.md#limit-what-the-agent-can-reach).
 
 ---
 
-Back to the [Protocol](../PROTOCOL.md) · Practice: [patient-data exercise](../exercises/level-3-ai-phi/TASK.md) · [Checklist](../templates/review-checklist.md)
+Back to the [Protocol](../PROTOCOL.md) | Practice: [patient-data exercise](../exercises/level-3-ai-phi/TASK.md) | [Checklist](../templates/review-checklist.md)

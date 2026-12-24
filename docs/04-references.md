@@ -89,4 +89,4 @@ What the guide rests on, how strong each piece is, and where to read more. Last 
 
 ---
 
-Back to the [README](../README.md) · [Protocol](../PROTOCOL.md)
+Back to the [README](../README.md) | [Protocol](../PROTOCOL.md)

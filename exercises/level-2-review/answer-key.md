@@ -6,7 +6,7 @@
 2. **`percent_change(0, x)` crashes** with `ZeroDivisionError`, because `old` is in the denominator. A starting value of 0 is realistic.
 3. **`last_n(values, 0)` returns the whole list**, not an empty list. `values[-0:]` is the same as `values[0:]`, which is every element. This is the subtle one, and it is wrong: asking for the last zero items should give nothing.
 
-The happy-path tests never try an empty list, a zero starting value, or `n = 0`, which is why CI is green while the code is buggy. This is the core lesson: **green automation means the checks you wrote passed, not that the code is correct.**
+The happy-path tests never try an empty list, a zero starting value, or `n = 0`, which is why CI is green while the code is buggy. The lesson of this exercise is that **passing checks do not prove that the code is correct.**
 
 ## Example review comments
 

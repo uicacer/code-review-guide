@@ -2,7 +2,7 @@
 
 ## By hand
 
-100 → 200 → 400 → 800 is **three doublings in 9 hours, so one doubling takes 3 hours.** The pull request says 6.9. It is wrong by a factor of 2.3, and nothing crashed.
+100 → 200 → 400 → 800 is **three doublings in 9 hours, so one doubling takes 3 hours.** The pull request says 6.9. That is wrong by a factor of 2.3, and the code gave no error.
 
 ## The cause
 
@@ -16,9 +16,9 @@ Each function looks fine by itself. The bug is in how they fit together, which i
 
 ## Why the check was green
 
-The expected value `6.908` is what the code printed. The test asks "does the code do what it does?" and the answer is always yes. `test_growth_rate` looks convincing too, because a tenfold increase in one hour gives a tidy `1.0`. The exponential growth rate for that case is really ln(10) ≈ 2.303 per hour.
+The expected value `6.908` is what the code printed. The test compares the code with its own output, so it always passes. `test_growth_rate` looks convincing too, because a tenfold increase in one hour gives a tidy `1.0`. The exponential growth rate for that case is really ln(10) ≈ 2.303 per hour.
 
-The input checks are good, and they add to the false confidence: careful-looking code earns trust that the formula has not earned.
+The input checks are good. They also make the code look careful, which can lead a reviewer to trust the formula without checking it.
 
 ## A review comment
 
@@ -42,6 +42,6 @@ After the fix, the two tests that contain copied values fail. That is correct: r
 
 ## What you practiced
 
-- An independent check that took one minute and no code.
+- Doing an independent check by hand in about a minute.
 - Asking where an expected value came from.
-- Seeing that a green check, clean code, and careful error handling can surround a wrong number.
+- Seeing that clean, tested code can still give a wrong number.

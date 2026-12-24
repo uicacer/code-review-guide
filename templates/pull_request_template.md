@@ -4,7 +4,7 @@
 <!-- One short paragraph. Link the issue or plan. -->
 
 ## How it works, in my own words
-<!-- Two or three sentences, written by you and not by the AI. If this is hard to write, the change is not ready. -->
+<!-- Two or three sentences, written by you. If this is hard to write, study the change some more first. -->
 
 ## How I know it is right
 <!-- The command you ran and its output. For a scientific result, name the independent check: a hand-worked case, a published value, a second tool. -->

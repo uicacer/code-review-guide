@@ -30,7 +30,7 @@ The whole guide, with exercises, must stay close to **two hours**. Before you ad
 ## Writing style
 
 - The reader is a researcher or research software engineer who may be new to code review. Assume no knowledge. Link a term to GLOSSARY.md on first use.
-- Plain, direct sentences. No em dashes. No contractions in prose (quoted comments and code are fine).
+- Plain, direct sentences. No em dashes, and no spaced hyphens used as dashes. Avoid slogans, one-line punchlines, "X, not Y" contrasts, rhetorical questions, and bold lead-ins that only announce the point. No contractions in prose (quoted comments and code are fine).
 - Vendor-neutral. Name a product only as an example or a source.
 
 ## Rules for claims

@@ -1,6 +1,6 @@
 # Where Code Lives, and How It Is Organized
 
-Review needs a shared place for the code and a layout that people can navigate. This page is the setup behind [Layer 0](../PROTOCOL.md#layer-0---plan--scope-small). New words are in the [Glossary](../GLOSSARY.md#the-basics-git-branches-and-pull-requests).
+Review needs a shared place for the code and a layout that people can navigate. This page is the setup behind [Layer 0](../PROTOCOL.md#layer-0-plan--scope-small). New words are in the [Glossary](../GLOSSARY.md#the-basics-git-branches-and-pull-requests).
 
 ## Put it on GitHub
 
@@ -21,7 +21,7 @@ git commit -m "Initial commit"
 gh repo create <repo> --private --source=. --push
 ```
 
-**Private or public?** Start private. You can open a repository later, but you cannot take back what you published. Before you go public, scan the whole history for secrets, not only the current files.
+**Private or public?** Start private. You can make a repository public later, but you cannot take back something you already published. Before you do, scan the whole history for secrets as well as the current files.
 
 ## Protect `main`
 
@@ -31,11 +31,11 @@ In the repository settings, add a rule for `main`:
 - Require status checks (your [CI](../templates/github-actions-ci.yml)) to pass.
 - On a team, require one approval.
 
-This also limits what an agent can do by mistake: it can propose a change, but it cannot merge one unchecked. Depending on your GitHub plan, protection may not be available for private repositories. In that case, keep the habit without the lock.
+With these rules an agent can propose a change, but it cannot push one straight to `main` by mistake. Depending on your GitHub plan, protection may not be available for private repositories. In that case, follow the same steps without the automatic enforcement.
 
 **Solo:** require the pull request and CI, but not an approval, because you cannot approve your own pull request.
 
-## A layout people can guess
+## A standard layout
 
 ```
 my-project/
@@ -53,7 +53,7 @@ my-project/
 └── data/                     # ignored by Git; the README says how to get it
 ```
 
-**Predictable beats clever.** When tests mirror the source, a reviewer sees at once that new logic arrived without a test. An agent finds its way faster too.
+A standard layout saves time. When the tests mirror the source, a reviewer can see right away that new code came without a test, and an agent finds files faster too.
 
 ## What stays out of Git
 
@@ -68,4 +68,4 @@ For environments, data management, and licensing in depth, see The Turing Way: h
 
 ---
 
-Back to the [Protocol](../PROTOCOL.md) · Tutorial: [Level 0](../tutorial/level-0-mechanics.md)
+Back to the [Protocol](../PROTOCOL.md) | Tutorial: [Level 0](../tutorial/level-0-mechanics.md)

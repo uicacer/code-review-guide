@@ -1,10 +1,10 @@
-# Research Code: Is the Number Right?
+# Checking Results in Research Code
 
-Most software guides ask "does it work?" Research code has a harder question, because a wrong result can look exactly like a right one. New words are in the [Glossary](../GLOSSARY.md).
+Research code can run without errors and still give a wrong result, and a wrong result often looks like a correct one. This page is about catching that. New words are in the [Glossary](../GLOSSARY.md).
 
-## The silent error
+## Silent errors
 
-A crash is a gift: it tells you, and it tells the agent. The dangerous bug is the one that runs cleanly and hands you a believable number.
+A crash tells you, and the agent, that something is wrong. A silent error gives no such sign: the code runs and returns a believable number.
 
 - On 296 biomedical R tasks, agents that could run their own code removed almost all crashes. Yet about a quarter of the runs that finished cleanly were still wrong ([Piao et al. 2026](https://doi.org/10.48550/arXiv.2612.02482)). The authors found that these errors come to light mainly when there is an **independent check**: a stated formula, a unit check, or a reference value.
 - In a small case study in astrophysics, an agent returned physically impossible values and flagged none of them ([Rawat and Flek 2026](https://doi.org/10.48550/arXiv.2604.25345)).
@@ -25,7 +25,7 @@ An [oracle](../GLOSSARY.md#automation-the-tools-that-review-code-for-you) is a s
 
 **Write the expected value before the code exists, and write it yourself.** If the agent writes both the code and the expected value, the test only confirms that the code does what it does.
 
-**Then prove that the check can fail.** Break the code on purpose, for example by changing a plus to a minus. If the test still passes, it was not testing anything.
+**Then check that the test can fail.** Break the code on purpose, for example by changing a plus to a minus. If the test still passes, the test is not useful.
 
 Practice this in the [silent-error exercise](../exercises/level-3-silent-error/TASK.md). It takes 10 minutes.
 
@@ -40,15 +40,15 @@ Practice this in the [silent-error exercise](../exercises/level-3-silent-error/T
 
 ## Record and disclose
 
-**Record it, so that the result can be reproduced:**
+**To make the result reproducible:**
 
 - Commit the plan, the code, the tests, and the exact environment (a [lockfile](../GLOSSARY.md#project-setup--structure) or container).
 - Fix and record random seeds.
-- Keep decisions in the repository ("we chose a 0.3 threshold because..."), not in a chat window.
+- Write decisions down in the repository ("we chose a 0.3 threshold because..."), because chat history gets lost.
 - Never hand-edit a result. A script should be able to regenerate every figure.
 - Archive the version behind a paper, for example with [Zenodo](https://zenodo.org), and cite it. The [FAIR principles for research software](https://doi.org/10.1038/s41597-022-01710-x) explain why.
 
-**Disclose it.** The Journal of Open Source Software, for example, [requires a statement](https://joss.readthedocs.io/en/latest/policies.html) of which AI tools were used, for what, and confirmation that people reviewed and validated the output and made the main design decisions. Keep notes as you go. A sentence that you can adapt:
+**To disclose AI use:** the Journal of Open Source Software, for example, [requires a statement](https://joss.readthedocs.io/en/latest/policies.html) of which AI tools were used, for what, and confirmation that people reviewed and validated the output and made the main design decisions. Keep notes as you go. A sentence that you can adapt:
 
 > *We used [tool, version] to draft [parts]. The authors designed the method, reviewed all generated code, and validated it against [independent check].*
 
@@ -65,4 +65,4 @@ The first two are based on the authors' experience rather than on experiments. T
 
 ---
 
-Back to the [Protocol](../PROTOCOL.md) · Next: [Reviewing AI code](02-reviewing-ai-code.md)
+Back to the [Protocol](../PROTOCOL.md) | Next: [Reviewing AI code](02-reviewing-ai-code.md)

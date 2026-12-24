@@ -4,7 +4,7 @@ Practices [Level 3](../../tutorial/level-3-expert-and-ai.md). Time: about 15 min
 
 A teammate used an AI assistant to write a function that ingests a FHIR patient bundle into a database, plus a small IAM policy. The PR description says: *"Add patient ingestion. Tested locally, works."* The code looks clean and the author is confident.
 
-Your job is to review it as the [adversarial / PHI pass (Layer 5)](../../docs/03-adversarial-review.md) demands. Put on the attacker hat and run the [STRIDE-lite](../../templates/review-checklist.md) questions. Remember: clean and confident is not the same as correct.
+Your job is to review it as the [adversarial / PHI pass (Layer 5)](../../docs/03-adversarial-review.md) demands. Put on the attacker hat and run the [STRIDE-lite](../../templates/review-checklist.md) questions. Remember that code can look clean and still be wrong.
 
 ## The pull request under review
 

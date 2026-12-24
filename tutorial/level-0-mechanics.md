@@ -1,4 +1,4 @@
-# Level 0 - Mechanics
+# Level 0: Mechanics
 
 **Goal:** know the words, and open and review one pull request. Skip this level if you already do that.
 
@@ -54,4 +54,4 @@ GitHub offers three ways to merge. We use **squash and merge**, which turns the 
 
 ---
 
-**Next:** [Level 1 - Feedback](level-1-feedback.md) · Back to the [Protocol](../PROTOCOL.md)
+**Next:** [Level 1: Feedback](level-1-feedback.md) | Back to the [Protocol](../PROTOCOL.md)

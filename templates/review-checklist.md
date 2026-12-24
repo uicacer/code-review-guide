@@ -11,8 +11,8 @@ Go from top to bottom. Settle the big things before the small ones. This page fo
 - [ ] It fits the existing code and does not repeat it.
 
 **Tests and proof**
-- [ ] The tests cover the edge cases, not only the easy ones.
-- [ ] Expected values come from somewhere independent, not from the code's own output.
+- [ ] The tests cover the edge cases as well as the easy ones.
+- [ ] Expected values come from an independent source. They were not copied from the code's output.
 - [ ] No test was weakened or deleted to make CI pass.
 - [ ] There is evidence that it ran: the command and its output.
 

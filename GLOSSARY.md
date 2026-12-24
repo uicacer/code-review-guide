@@ -1,6 +1,6 @@
 # Glossary
 
-Plain-language definitions for every technical term in this guide. This is for looking things up, not for reading end to end.
+Plain-language definitions of the technical terms in this guide. Use it to look things up while you read.
 
 ---
 
@@ -188,7 +188,7 @@ Plain-language definitions for every technical term in this guide. This is for l
 
 **Explain-it test**: This guide's three questions before a merge. What does the change do, and why this way? What would make it wrong? How do I know that it is not?
 
-**Vibe coding**: Accepting AI-written code without reading or understanding it. Fine for a toy, not for a result.
+**Vibe coding**: Accepting AI-written code without reading or understanding it. Acceptable for a throwaway experiment, but not for a research result.
 
 **Prompt injection**: Hidden or hostile text, for example in a web page or an issue, that tries to make an AI follow someone else's instructions.
 
@@ -198,4 +198,4 @@ Plain-language definitions for every technical term in this guide. This is for l
 
 ---
 
-Back to the [README](README.md) · [Protocol](PROTOCOL.md)
+Back to the [README](README.md) | [Protocol](PROTOCOL.md)

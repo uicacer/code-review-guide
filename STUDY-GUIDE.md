@@ -11,9 +11,9 @@ Read in this order. Times are estimates at a normal reading pace, plus the time 
 | **5. AI code and attackers** | [Level 3](tutorial/level-3-expert-and-ai.md), then the [silent-error](exercises/level-3-silent-error/TASK.md) and [patient-data](exercises/level-3-ai-phi/TASK.md) exercises | 35 min |
 | **6. Going deeper** | The [docs](docs/), in this order: [working with agents](docs/07-developing-with-ai.md), [research code](docs/05-research-code.md), [reviewing AI code](docs/02-reviewing-ai-code.md), [adversarial review](docs/03-adversarial-review.md), [solo and team](docs/01-solo-vs-team.md), [hosting and structure](docs/06-hosting-and-structure.md) | 25 min |
 
-**Total: just under two hours.** Setting up the templates in your own repository takes about 30 minutes more, and is the step that makes the rest stick.
+**Total: just under two hours.** Setting up the templates in your own repository takes about 30 minutes more, and is worth doing soon after you finish reading.
 
-**Only 30 minutes?** Do block 1, then the [silent-error exercise](exercises/level-3-silent-error/TASK.md).
+**If you only have 30 minutes,** do block 1, then the [silent-error exercise](exercises/level-3-silent-error/TASK.md).
 
 ---
 
@@ -23,15 +23,15 @@ Answer out loud, without looking. If you cannot answer one, the link takes you b
 
 1. Why is a green CI check not proof that code is correct? ([Level 2](tutorial/level-2-systematic.md))
 2. What makes a test an *independent* check, and why does a test written by the same AI that wrote the code often fail to be one? ([Research code](docs/05-research-code.md))
-3. What are the three questions of the explain-it test? ([Protocol, Layer 2](PROTOCOL.md#layer-2---author-self-review))
+3. What are the three questions of the explain-it test? ([Protocol, Layer 2](PROTOCOL.md#layer-2-author-self-review))
 4. When may a reviewer approve code that is not perfect? ([The golden rule](PROTOCOL.md#the-golden-rule))
 5. What are the six STRIDE letters, and what question does each one ask? ([Adversarial review](docs/03-adversarial-review.md))
-6. Your agent can read your home folder. Name two things that could go wrong. ([Working with AI agents](docs/07-developing-with-ai.md#keep-the-agent-in-a-box))
+6. Your agent can read your home folder. Name two things that could go wrong. ([Working with AI agents](docs/07-developing-with-ai.md#limit-what-the-agent-can-reach))
 7. You work alone. Who is your reviewer? ([Solo and team](docs/01-solo-vs-team.md))
 
 ---
 
-## Put it to work this week
+## Using it in your own work
 
 - **Today:** open your next change as a pull request, even if only you will read it.
 - **This week:** copy [`.pre-commit-config.yaml`](templates/.pre-commit-config.yaml) and the [CI workflow](templates/github-actions-ci.yml) into one real project.

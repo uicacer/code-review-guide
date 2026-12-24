@@ -1,10 +1,10 @@
-# Level 1 - Giving and Receiving Feedback
+# Level 1: Giving and Receiving Feedback
 
 **Goal:** write review comments that are clear, kind, and useful, and receive them well. Before this: [Level 0](level-0-mechanics.md).
 
 ## Say how serious it is
 
-"This function is long." Is that an order, or a passing thought? The author cannot tell. [Conventional Comments](https://conventionalcomments.org/) fix this with a label:
+If a reviewer writes "This function is long", the author cannot tell whether it has to change. [Conventional Comments](https://conventionalcomments.org/) fix this with a label:
 
 ```
 <label> (blocking | non-blocking): <what, why, and a way forward>
@@ -22,27 +22,27 @@
 
 **Blocking** means that it must be settled before merging. **Non-blocking** means that the author decides.
 
-> ❌ "This is messy and wrong."
+> Unclear: "This is messy and wrong."
 >
-> ✅ `issue (blocking): parse_dob crashes on an empty string, which our clinic export contains. Could we return None and let the caller decide?`
+> Better: `issue (blocking): parse_dob crashes on an empty string, which our clinic export contains. Could we return None and let the caller decide?`
 
 ## Giving feedback
 
-- **Talk about the code, not the person.** "This function re-reads the file", not "you always do this".
-- **Say why.** The reason is what teaches.
+- **Talk about the code.** Write "this function re-reads the file" instead of "you always do this".
+- **Say why.** The author learns more from the reason than from the correction.
 - **Ask when you are unsure.** The author may know something that you do not.
 - **Big things first.** If the method needs to change, the variable names can wait.
-- **Praise what deserves it.** People repeat it.
+- **Point out good work** when you see it.
 
 For AI-written code, the most useful comment is often a question: `question (blocking): why log base 10 here? What does this give for a case we can work out by hand?` It checks the code and the author's understanding at the same time.
 
 ## Receiving feedback
 
-- It is about the code, not about you.
+- Review comments are about the code. Try not to take them personally.
 - If a reviewer misread the code, the code can probably be clearer.
 - Disagree with reasons. If you go around twice, talk in person or ask a third colleague.
 - Answer every blocking comment, and say what you changed.
-- "The AI wrote it" is not an answer. If you cannot explain it, say so, and go and find out.
+- If the AI wrote a part that you cannot explain, say so, and then find out.
 
 ## Do it
 
@@ -52,4 +52,4 @@ For AI-written code, the most useful comment is often a question: `question (blo
 
 ---
 
-**Next:** [Level 2 - Systematic review](level-2-systematic.md) · Previous: [Level 0](level-0-mechanics.md) · Back to the [Protocol](../PROTOCOL.md)
+**Next:** [Level 2: Systematic review](level-2-systematic.md) | Previous: [Level 0](level-0-mechanics.md) | Back to the [Protocol](../PROTOCOL.md)
