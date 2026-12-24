@@ -51,7 +51,7 @@ Write findings as [Conventional Comments](https://conventionalcomments.org/), an
 
 These are two different targets:
 
-- **Code that AI wrote.** Attack it like any code, only more so. In a controlled study, people with an AI assistant [wrote less secure code and were more likely to believe that it was secure](https://doi.org/10.1145/3576915.3623157). That study used an early model, but [a vendor benchmark still found vulnerabilities in about 38% of samples](https://www.veracode.com/blog/2026-security-year-in-review/) in late 2026.
+- **Code that AI wrote.** Attack it like any code, only more so. In a controlled study, people with an AI assistant [wrote less secure code and were more likely to believe that it was secure](https://doi.org/10.1145/3576915.3623157). That study used an early model, but [a vendor benchmark still found vulnerabilities in about 38% of coding tasks](https://www.veracode.com/blog/fall-2026-genai-code-security/) in October 2026.
 - **A system that contains AI,** including your own coding agent. Here the attacker's tool is text: a web page, an issue, or a file with hidden instructions for the agent. See [Keep the agent in a box](07-developing-with-ai.md#keep-the-agent-in-a-box).
 
 ---
