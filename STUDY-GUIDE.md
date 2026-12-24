@@ -57,4 +57,4 @@ The deck already exists: [slides/code-review-protocol.md](slides/code-review-pro
 
 ---
 
-*Part of the [Code Review guide](README.md). The canonical standard is [PROTOCOL.md](PROTOCOL.md).*
+*Part of the [Understand First guide](README.md). The canonical standard is [PROTOCOL.md](PROTOCOL.md).*
