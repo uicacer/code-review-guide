@@ -231,7 +231,7 @@ Every term we use, explained simply. No prior knowledge assumed. If a doc uses a
 
 **Technical debt**: Shortcuts in code that save time now but cost more later. Review helps keep it in check.
 
-**Comprehension debt**: The gap between what a system *does* and what any human actually *understands* about it. *AI-generated code accrues it fast and silently — each piece looks clean — and unpaid it destroys the bus factor, makes review theatre, and turns a latent bug into one nobody can foresee. Comprehension is treated as a safety property, not a nicety.*
+**Comprehension debt** (term used by Jason Gorman and Addy Osmani, 2025–26): The gap between what a system *does* and what any human actually *understands* about it. *AI-generated code accrues it fast and silently — each piece looks clean — and unpaid it destroys the bus factor, makes review theatre, and turns a latent bug into one nobody can foresee. Comprehension is treated as a safety property, not a nicety.*
 
 **Blast radius**: how much could break if a change is wrong. Used to decide how deep a review must be: a small blast radius allows a lighter review, a large one requires a full line-by-line review.
 
